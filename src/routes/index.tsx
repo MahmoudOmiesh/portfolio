@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRightIcon, LayoutGridIcon, ListIcon, MailIcon } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRightIcon, MailIcon } from "lucide-react";
 
 import { NileScene } from "@/components/nile/nile-scene";
 import { SocialLinks } from "@/components/social-links";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Tile } from "@/components/work/tile";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -43,8 +42,6 @@ function Hero() {
 }
 
 function Home() {
-  const [compact, setCompact] = useState(false);
-
   return (
     <>
       <Hero />
@@ -60,41 +57,33 @@ function Home() {
         </div>
 
         <section aria-labelledby="work" className="mt-4">
-          <div className="mb-7 flex items-center justify-between border-b border-dashed border-foreground/25 pb-4">
-            <h2 id="work" className="section-title">
-              <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
-                <path fill="#ffae73" d="M1 5h16v10H1z" />
-                <path
-                  fillRule="evenodd"
-                  d="M6 0h6v1h1v2h4v1h1v11h-1v1H1v-1H0V4h1V3h4V1h1zm1 2v1h4V2zM2 5v3h6V7h2v1h6V5zm0 5v4h14v-4h-6v1H8v-1z"
-                />
-              </svg>
-              Work
-            </h2>
-            <fieldset aria-label="Work layout" className="flex gap-1 rounded-xl bg-muted p-1">
-              <Button
-                size="icon"
-                variant={compact ? "ghost" : "default"}
-                aria-label="Gallery view"
-                aria-pressed={!compact}
-                onClick={() => setCompact(false)}
+          <h2 id="work" className="section-title mb-7 border-b border-dashed border-foreground/25 pb-4">
+            <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
+              <path fill="#ffae73" d="M1 5h16v10H1z" />
+              <path
+                fillRule="evenodd"
+                d="M6 0h6v1h1v2h4v1h1v11h-1v1H1v-1H0V4h1V3h4V1h1zm1 2v1h4V2zM2 5v3h6V7h2v1h6V5zm0 5v4h14v-4h-6v1H8v-1z"
+              />
+            </svg>
+            Work
+          </h2>
+          <ol className="flex flex-col gap-16 md:gap-24">
+            {jobs.map((job, jobIndex) => (
+              <Row
+                key={job.company}
+                heading={job.company}
+                details={[job.role, job.period]}
+                description={job.description}
               >
-                <LayoutGridIcon />
-              </Button>
-              <Button
-                size="icon"
-                variant={compact ? "default" : "ghost"}
-                aria-label="List view"
-                aria-pressed={compact}
-                onClick={() => setCompact(true)}
-              >
-                <ListIcon />
-              </Button>
-            </fieldset>
-          </div>
-          <ol className={compact ? "divide-y" : "grid gap-x-8 gap-y-12 md:grid-cols-2 md:gap-y-16"}>
-            {jobs.map((job, index) => (
-              <Job key={job.company} job={job} compact={compact} first={index === 0} />
+                {job.stories.map((story, storyIndex) => (
+                  <Tile
+                    key={story.slug}
+                    to="/work/$slug"
+                    {...story}
+                    loading={jobIndex === 0 && storyIndex === 0 ? "eager" : "lazy"}
+                  />
+                ))}
+              </Row>
             ))}
           </ol>
         </section>
@@ -106,16 +95,11 @@ function Home() {
             </svg>
             Projects
           </h2>
-          <ul className="space-y-12">
+          <ul className="flex flex-col gap-16 md:gap-24">
             {projects.map((project) => (
-              <li key={project.slug} className="grid gap-6 md:grid-cols-[1fr_1.55fr] md:gap-10">
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight">{project.kind}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{project.year}</p>
-                  <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                </div>
+              <Row key={project.slug} heading={project.kind} details={[project.year]} description={project.summary}>
                 <Tile to="/projects/$slug" {...project} />
-              </li>
+              </Row>
             ))}
           </ul>
         </section>
@@ -124,39 +108,29 @@ function Home() {
   );
 }
 
-function Job({ job, compact, first }: { job: (typeof jobs)[number]; compact: boolean; first: boolean }) {
-  const multiple = !compact && job.stories.length > 1;
-
+function Row({
+  heading,
+  details,
+  description,
+  children,
+}: {
+  heading: string;
+  details: string[];
+  description: string;
+  children: React.ReactNode;
+}) {
   return (
-    <li
-      className={
-        compact
-          ? "grid items-center gap-4 py-6 first:pt-0 md:grid-cols-2 md:gap-8"
-          : multiple
-            ? "md:col-span-2"
-            : "flex flex-col"
-      }
-    >
-      <div className={multiple ? "grid gap-3 md:grid-cols-2 md:gap-8" : "grid gap-3"}>
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight">{job.company}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {job.role} <span className="mx-1">·</span> {job.period}
-          </p>
+    <li className="grid gap-4 md:grid-cols-3 md:gap-8">
+      <div>
+        <h3 className="text-2xl font-bold tracking-tight">{heading}</h3>
+        <div className="mt-1 text-sm text-muted-foreground tabular-nums">
+          {details.map((detail) => (
+            <p key={detail}>{detail}</p>
+          ))}
         </div>
-        {!compact && <p className="leading-relaxed text-muted-foreground">{job.description}</p>}
+        <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
       </div>
-      <div className={compact ? "divide-y" : multiple ? "mt-6 grid gap-8 md:grid-cols-2" : "mt-auto pt-6"}>
-        {job.stories.map((story, storyIndex) => (
-          <Tile
-            key={story.slug}
-            to="/work/$slug"
-            {...story}
-            compact={compact}
-            loading={first && storyIndex === 0 ? "eager" : "lazy"}
-          />
-        ))}
-      </div>
+      <div className="flex flex-col gap-10 md:col-span-2">{children}</div>
     </li>
   );
 }
