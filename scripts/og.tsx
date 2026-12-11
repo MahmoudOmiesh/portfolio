@@ -7,7 +7,7 @@ import satori from "satori";
 import { drawScene, height, width } from "@/components/nile/scene";
 import { profile } from "@/content/profile";
 
-const scale = 6;
+const scale = 3;
 const pixels = new Uint8ClampedArray(width * height * 4);
 const scene = new Uint8ClampedArray(pixels.length * scale * scale);
 
@@ -36,21 +36,21 @@ const card = await satori(
       height: "100%",
       boxSizing: "border-box",
       padding: "48px 60px",
-      background: "#141413",
-      color: "#ededea",
+      background: "#161628",
+      color: "#fffaf0",
       fontFamily: "Schibsted Grotesk",
     }}
   >
     <img
       alt=""
       src={`data:image/png;base64,${Buffer.from(encode({ width: width * scale, height: height * scale, data: scene })).toString("base64")}`}
-      width={width * scale}
-      height={height * scale}
+      width={1080}
+      height={396}
       style={{ borderRadius: 20 }}
     />
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 40 }}>
       <span style={{ fontSize: 64, fontWeight: 700, letterSpacing: "-0.035em" }}>{profile.name}</span>
-      <span style={{ fontSize: 30, color: "#9a9a95" }}>
+      <span style={{ fontSize: 30, color: "#c9c7df" }}>
         {profile.role} · {new URL(profile.url).hostname.replace("www.", "")}
       </span>
     </div>

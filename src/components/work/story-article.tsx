@@ -14,10 +14,10 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
   const next = caseStudies[(caseStudies.findIndex((study) => study.path === path) + 1) % caseStudies.length];
 
   return (
-    <article className="mx-auto max-w-5xl px-5 pt-6 sm:px-8 sm:pt-10">
+    <article className="mx-auto max-w-6xl px-5 pt-6 sm:px-10 sm:pt-10">
       <Link
         to="/"
-        className="group mb-10 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:mb-14"
+        className="group mb-10 inline-flex items-center gap-2 font-pixel text-lg font-medium transition-colors hover:text-brand sm:mb-14"
       >
         <ArrowLeftIcon
           aria-hidden
@@ -27,12 +27,12 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
       </Link>
       <h1
         style={{ viewTransitionName: `title-${slug}` }}
-        className="w-fit text-5xl leading-[1.08] font-extrabold tracking-tighter text-balance sm:text-7xl sm:leading-none"
+        className="w-fit text-[clamp(2.25rem,7vw,5rem)] leading-[1.04] font-[750] tracking-[-0.05em] text-balance"
       >
         {title}
       </h1>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
+      <div className="mt-8 grid gap-6 border-t border-dashed border-foreground/25 pt-8 md:mt-12 md:grid-cols-3 md:gap-8 md:pt-12">
         <aside className="text-sm text-muted-foreground md:sticky md:top-8 md:self-start">
           <p className="text-lg font-bold text-foreground">{heading}</p>
           {details.map((detail) => (
@@ -46,14 +46,14 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
           )}
         </aside>
 
-        <div className="text-lg text-foreground/80 md:col-span-2">
+        <div className="text-lg leading-relaxed text-foreground/90 md:col-span-2">
           <Content components={prose} />
         </div>
       </div>
 
       <Separator className="mt-24" />
       <nav aria-label="Next case study" className="grid gap-6 pt-10 md:grid-cols-3 md:gap-8">
-        <p className="text-sm text-muted-foreground">Next</p>
+        <p className="font-pixel text-2xl font-medium">Next</p>
         <div className="md:col-span-2">
           <Tile {...next} />
         </div>

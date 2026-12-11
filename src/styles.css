@@ -2,8 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/pixelify-sans";
 
 @theme inline {
+  --font-pixel: "Pixelify Sans Variable", monospace;
   --font-heading: var(--font-sans);
   --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --color-ring: var(--ring);
@@ -36,48 +38,48 @@
 
 :root {
   color-scheme: light dark;
-  --background: #f6f6f3;
-  --foreground: #121212;
+  --background: #fffcf6;
+  --foreground: #201b33;
   --card: #ffffff;
-  --card-foreground: #121212;
+  --card-foreground: #201b33;
   --popover: #ffffff;
-  --popover-foreground: #121212;
-  --primary: #121212;
-  --primary-foreground: #f6f6f3;
-  --secondary: #ecece8;
-  --secondary-foreground: #121212;
-  --muted: #ecece8;
-  --muted-foreground: #6b6b68;
-  --accent: #ecece8;
-  --accent-foreground: #121212;
+  --popover-foreground: #201b33;
+  --primary: #201b33;
+  --primary-foreground: #fffcf6;
+  --secondary: #f0edea;
+  --secondary-foreground: #201b33;
+  --muted: #f0edea;
+  --muted-foreground: #655f71;
+  --accent: #f0edea;
+  --accent-foreground: #201b33;
   --destructive: #e5484d;
-  --border: #dcdcd6;
-  --input: #dcdcd6;
-  --brand: #5a3cf0;
+  --border: #ded9d7;
+  --input: #ded9d7;
+  --brand: #6946ab;
   --ring: var(--brand);
   --radius: 0.625rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #141413;
-    --foreground: #ededea;
-    --card: #1b1b19;
-    --card-foreground: #ededea;
-    --popover: #1b1b19;
-    --popover-foreground: #ededea;
-    --primary: #ededea;
-    --primary-foreground: #141413;
-    --secondary: #21211f;
-    --secondary-foreground: #ededea;
-    --muted: #21211f;
-    --muted-foreground: #9a9a95;
-    --accent: #21211f;
-    --accent-foreground: #ededea;
+    --background: #121329;
+    --foreground: #fff8e9;
+    --card: #1a1c35;
+    --card-foreground: #fff8e9;
+    --popover: #1a1c35;
+    --popover-foreground: #fff8e9;
+    --primary: #fff8e9;
+    --primary-foreground: #121329;
+    --secondary: #22243e;
+    --secondary-foreground: #fff8e9;
+    --muted: #22243e;
+    --muted-foreground: #b9b8cf;
+    --accent: #22243e;
+    --accent-foreground: #fff8e9;
     --destructive: #ff6369;
-    --border: #2a2a27;
-    --input: #2a2a27;
-    --brand: #8f7bff;
+    --border: #373956;
+    --input: #373956;
+    --brand: #ffc087;
   }
 }
 
@@ -94,6 +96,14 @@
   :focus-visible {
     @apply rounded-sm outline-2 outline-offset-2;
   }
+}
+
+.contact-link {
+  @apply h-11 gap-2 rounded-full px-5 text-[0.9375rem] font-semibold;
+}
+
+@utility section-title {
+  @apply flex items-center gap-3 text-4xl font-bold tracking-[-0.045em] sm:text-[2.625rem];
 }
 
 @utility image-outline {

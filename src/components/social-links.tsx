@@ -21,13 +21,33 @@ const LinkedinIcon = createLucideIcon("linkedin", [
   ["circle", { cx: "4", cy: "4", r: "2" }],
 ]);
 
-const links = [
+const socials = [
   { label: "GitHub", href: profile.links.github, Icon: GithubIcon },
   { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedinIcon },
-  { label: "Résumé", href: profile.links.resume, Icon: FileTextIcon },
 ];
 
-export function SocialLinks({ className }: { className?: string }) {
+const links = [...socials, { label: "Résumé", href: profile.links.resume, Icon: FileTextIcon }];
+
+export function SocialLinks({ className, labeled = false }: { className?: string; labeled?: boolean }) {
+  if (labeled)
+    return (
+      <ul className={className}>
+        {socials.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex items-center gap-2 py-3 text-[0.9375rem] font-semibold underline-offset-4 hover:underline"
+            >
+              <Icon aria-hidden className="size-[1.125rem]" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+
   return (
     <TooltipProvider>
       <ul className={className}>
