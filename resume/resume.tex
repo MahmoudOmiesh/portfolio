@@ -24,7 +24,7 @@ right=0.5in]{geometry}              % specify right page margin
 
 % format bullet points: size, white space above and below, white space between bullets
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
-\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=7pt} %%% Test various topsep values to fix vertical spacing errors
+\setlist[itemize]{itemsep=0.5pt, leftmargin=12pt, topsep=7pt} %%% Test various topsep values to fix vertical spacing errors
 
 % resume starts here
 \begin{document}
@@ -38,31 +38,31 @@ right=0.5in]{geometry}              % specify right page margin
 \vspace{-10pt}
 
 \section*{Experience}
-\textbf{Software Engineer,} \href{https://firstimpactmed.com/}{FirstImpact Med}, USA (Remote) \hfill Mar 2026 -- Present \\
-\vspace{-9pt}
-\begin{itemize}
-    \item One of two main developers on a telemedicine platform that gets injury patients from an AI intake chat to a doctor-signed report in 24 hours instead of a few days (TanStack Start, tRPC, Drizzle, Inngest)
-    \item Built the doctor portal where doctors edit and sign the note the AI drafted from the intake instead of writing it from scratch, and wrote most of the Python plugin that files it in the clinic's EHR
-    \item Built the lien billing system that tracks what law firms owe from the doctor's signature to settlement months later, designed to replace the billing team's spreadsheet with scheduled follow-ups and a ledger
-    \item Built the law firm portal, where firms invite patients with a link and an ID scan, open their cases, and follow each report and lien themselves instead of waiting to hear from the clinic
-    \item Built an AI tool in one month that checks visit notes before doctors sign them, now used by the medical assistants and doctors of a clinic with 30+ providers and about 3,000 visits a month
-    \item Built a release gate for the AI review rules, so each saved version must pass evals for missed findings, false alarms, and invented quotes before it replaces the live one
-    \item Built monthly AI reports that audit 10\% of each doctor's signed notes and track their repeated mistakes as new, persisting, or improving, so the clinic can see how each doctor's notes change over time
-\end{itemize}
-
 \textbf{Software Engineer (Part-time),} \href{https://logibytes.sa/en/}{Logibytes}, Saudi Arabia (Remote) \hfill Feb 2026 -- Present \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Sole frontend developer of an Arabic and English fleet portal for drivers, vehicles, inspections, live tracking, and approvals, built in about 3 months. A 60-truck client is piloting it to replace paper
-    \item Built a live fleet map and a day replay that splits each truck's GPS history into drives and stops
-    \item Built most of the merchant portal frontend, where stores connect Zid or Salla through OAuth, book shipments in a 6-step form with live rates, and buy shipping credit
+    \item Delivered an Arabic and English fleet portal in 3 months as the sole frontend developer. A company with 60 trucks now uses the portal daily
+    \item Turned a live GPS map into a dispatch tool that lets managers select a truck, compare nearby jobs by pickup distance, and assign its driver without leaving the map
+    \item Condensed a day's GPS history into a 20-second replay highlighting stops of 5 minutes or more
+    \item Prefetched records on hover with TanStack Query, cutting median click-to-header time in browser tests from 250 to 94 ms for vehicles and 288 to 165 ms for work orders
+\end{itemize}
+
+\textbf{Software Engineer,} \href{https://firstimpactmed.com/}{FirstImpact Med}, USA (Remote) \hfill Mar 2026 -- Present \\
+\vspace{-9pt}
+\begin{itemize}
+    \item Built the doctor portal as one of two main developers on a telemedicine platform. Physicians edit and sign injury reports with a review target of under 24 hours
+    \item Kept drafts in PostgreSQL so doctors could edit fields that Canvas EHR makes read-only. Wrote most of the Python plugin that submits diagnoses and orders at signing
+    \item Made retries safe after timeouts by checking Canvas for an existing signature and reusing the original note ID in Inngest to avoid duplicate records
+    \item Automated lien billing at signing, with daily checks for missed bills and follow-ups tied to settlement dates
+    \item Shipped an AI note reviewer in one month. Staff can verify findings against the exact textbook pages and PubMed articles the tool retrieved
+    \item Wrote 21 test cases across 3 note types to catch errors before new review rules go live. One checks whether the reviewer flags right-leg symptoms paired with a planned injection on the left
 \end{itemize}
 
 \textbf{Software Engineering Intern,} \href{https://www.linkedin.com/company/sputnik-academy/}{Sputnik Academy}, Egypt (Remote) \hfill Mar 2025 -- Aug 2025 \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Built the cart, coupons, and Paymob checkout for a course platform in a team of 4, pricing orders on the server and granting access only after a verified payment callback
-    \item Integrated Mux video streaming with signed playback tokens and per-lesson progress tracking
+    \item Built one Paymob checkout for online courses and physical kits. After verifying payment, the server enrolls students and creates shipping orders in a single database transaction
+    \item Integrated Mux video uploads and webhooks to track video processing, then built a React course viewer with progress tracking and server-graded quizzes
 \end{itemize}
 
 \vspace{-18.5pt}
@@ -70,8 +70,8 @@ right=0.5in]{geometry}              % specify right page margin
 \textbf{Inscribe} \hfill \href{https://inscribe-notes.vercel.app/}{inscribe-notes.vercel.app} | \href{https://github.com/MahmoudOmiesh/Inscribe}{source} \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Built a local-first Next.js note app that saves each edit with its pending sync operation in one IndexedDB transaction, so offline edits upload when the connection returns
-    \item Wrote its rich text editor without an editor library. It intercepts browser input and applies 20 edit types as transactions, with a cleanup pass that keeps nested lists valid
+    \item Wrote a rich text editor from scratch in React and replaced per-command fixes with a single cleanup pass that keeps nested lists intact when users split, merge, or delete blocks
+    \item Made a Next.js notes app work offline by saving edits and queuing them for upload in one IndexedDB transaction. Incoming updates preserve fields with unsent edits
 \end{itemize}
 
 \vspace{-18.5pt}
