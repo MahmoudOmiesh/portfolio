@@ -51,11 +51,11 @@ right=0.5in]{geometry}              % specify right page margin
 \vspace{-9pt}
 \begin{itemize}
     \item Built the doctor portal as one of two main developers on a telemedicine platform. Physicians edit and sign injury reports with a review target of under 24 hours
-    \item Kept drafts in PostgreSQL so doctors could edit fields that Canvas EHR makes read-only. Wrote most of the Python plugin that submits diagnoses and orders at signing
+    \item Added a draft editor backed by PostgreSQL so doctors could revise fields that Canvas EHR makes read-only. Wrote most of the Python plugin that submits diagnoses and orders at signing
     \item Made retries safe after timeouts by checking Canvas for an existing signature and reusing the original note ID in Inngest to avoid duplicate records
     \item Automated lien billing at signing, with daily checks for missed bills and follow-ups tied to settlement dates
-    \item Shipped an AI note reviewer in one month. Staff can verify findings against the exact textbook pages and PubMed articles the tool retrieved
-    \item Wrote 21 synthetic tests to block rule changes that cause missed findings, false alarms or fabricated quotes. One case pairs right-leg symptoms with a planned injection on the left
+    \item Shipped an AI note reviewer to its first user in one month. Staff can verify findings against the exact textbook pages and PubMed articles the tool retrieved
+    \item Built a test suite to block rule changes that cause missed findings, false alarms or fabricated quotes. One of 21 synthetic cases pairs right-leg symptoms with a planned injection on the left
 \end{itemize}
 
 \textbf{Software Engineering Intern,} \href{https://www.linkedin.com/company/sputnik-academy/}{Sputnik Academy}, Egypt (Remote) \hfill Mar 2025 -- Aug 2025 \\
