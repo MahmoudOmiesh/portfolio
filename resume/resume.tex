@@ -38,31 +38,32 @@ right=0.5in]{geometry}              % specify right page margin
 \vspace{-10pt}
 
 \section*{Experience}
-\textbf{Software Engineer (Part-time),} \href{https://logibytes.sa/en/}{Logibytes}, Saudi Arabia (Remote) \hfill Feb 2026 -- Present \\
-\vspace{-9pt}
-\begin{itemize}
-    \item Built a React fleet portal in Arabic and English that a 60-truck company uses daily. Shipped it in 3 months as the sole frontend developer
-    \item Turned the live GPS map into a dispatch tool. Managers can select a truck, see jobs ranked by pickup distance and assign an eligible driver without leaving the map
-    \item Condensed a truck's day into a 20-second GPS replay that highlights stops of 5 minutes or more
-    \item Cut the time from click to visible page header by prefetching records on hover with TanStack Query. In browser tests, the median of 3 runs fell from 250 to 94 ms for vehicles and 288 to 165 ms for work orders
-\end{itemize}
-
 \textbf{Software Engineer,} \href{https://firstimpactmed.com/}{FirstImpact Med}, USA (Remote) \hfill Mar 2026 -- Present \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Built the doctor portal as one of two main developers on a telemedicine platform. Physicians edit and sign injury reports with a review target of under 24 hours
-    \item Added a draft editor backed by PostgreSQL so doctors could revise fields that Canvas EHR makes read-only. Wrote most of the Python plugin that submits diagnoses and orders at signing
-    \item Made retries safe after timeouts by checking Canvas for an existing signature and reusing the original note ID in Inngest to avoid duplicate records
-    \item Automated lien billing at signing, with daily checks for missed bills and follow-ups tied to settlement dates
-    \item Shipped an AI note reviewer to its first user in one month. Staff can verify findings against the exact textbook pages and PubMed articles the tool retrieved
-    \item Built a test suite to block rule changes that cause missed findings, false alarms or fabricated quotes. One of 21 synthetic cases pairs right-leg symptoms with a planned injection on the left
+    \item One of two main developers on a telemedicine platform designed to cut the wait for a signed injury report from several days to under 24 hours. AI interviews patients and drafts reports for doctors to review
+    \item Built an editor so doctors can revise drafts before the clinic's electronic health record (EHR) locks the entries. Wrote the Python plugin that files diagnoses and orders at signing
+    \item Cached repeated prompts for diagnosis coding, cutting estimated API costs by 32\% in a 22-case benchmark
+    \item Built a billing system that calculates provider pay from collected fees, tracks deposition requests and redirects payment follow-ups to patients when law firms drop their cases
+    \item Developed an AI peer review tool for a team of 10 medical assistants handling about 2,400 notes a month. It flags contradictions and links suggested corrections to medical research
+    \item Automated monthly audits of a 10\% sample of each doctor's notes. Built separate reports that track how often each mistake appears so doctors can see which issues persist and where they're improving
+\end{itemize}
+
+\textbf{Software Engineer (Part-time),} \href{https://logibytes.sa/en/}{Logibytes}, Saudi Arabia (Remote) \hfill Feb 2026 -- Present \\
+\vspace{-9pt}
+\begin{itemize}
+    \item Built a React portal in Arabic and English that dispatchers use daily to manage a fleet of 60 trucks
+    \item Designed a dispatch tool for assigning pickups on a live GPS map or offering them to nearby drivers. As dispatchers adjust the search radius, they see how many drivers would receive the offer
+    \item Consolidated 9 types of dispatch tasks into a dashboard that puts stalled trips first. Staff can assign drivers, add missing destinations and set prices without opening each record
+    \item Built a visual editor for HR teams to create multilingual request forms and set up to 5 approval steps
+    \item Designed a delivery planner that lets dispatchers split an order across up to 50 sites. It checks that quantities add up and shows how much each site received
 \end{itemize}
 
 \textbf{Software Engineering Intern,} \href{https://www.linkedin.com/company/sputnik-academy/}{Sputnik Academy}, Egypt (Remote) \hfill Mar 2025 -- Aug 2025 \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Built one Paymob checkout for online courses and physical kits. After verifying payment, the server enrolls students and creates shipping orders in a single database transaction
-    \item Integrated Mux video uploads and webhooks to track video processing, then built a React course viewer with progress tracking and server-graded quizzes
+    \item Built a Paymob checkout for online courses and physical kits. After verifying payment, the server enrolls students and creates shipping orders in one transaction to prevent partial orders
+    \item Developed a React course player with server-graded quizzes. Wrote the Mux webhook handler to ignore delayed upload events once a video was ready to play
 \end{itemize}
 
 \vspace{-18.5pt}
@@ -70,8 +71,8 @@ right=0.5in]{geometry}              % specify right page margin
 \textbf{Inscribe} \hfill \href{https://inscribe-notes.vercel.app/}{inscribe-notes.vercel.app} | \href{https://github.com/MahmoudOmiesh/Inscribe}{source} \\
 \vspace{-9pt}
 \begin{itemize}
-    \item Wrote a rich text editor from scratch in React and replaced per-command fixes with a single cleanup pass that keeps nested lists intact when users split, merge, or delete blocks
-    \item Made a Next.js notes app work offline by saving edits and queuing them for upload in one IndexedDB transaction. Incoming updates preserve fields with unsent edits
+    \item Wrote a rich text editor from scratch in React. Replaced separate fixes for splitting, merging and deleting blocks with a single pass that corrects list indentation after every edit
+    \item Built a Next.js notes app that works offline. One IndexedDB transaction saves each edit and queues it for sync. A new title from the server won't overwrite unsent text
 \end{itemize}
 
 \vspace{-18.5pt}

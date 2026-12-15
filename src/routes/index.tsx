@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRightIcon, MailIcon } from "lucide-react";
+import { ArrowUpRightIcon, FileTextIcon } from "lucide-react";
 
 import { NileScene } from "@/components/nile/nile-scene";
 import { SocialLinks } from "@/components/social-links";
@@ -49,8 +49,13 @@ function Home() {
         <div className="mx-auto max-w-[39rem] py-10 text-center sm:py-11">
           <p className="text-lg leading-relaxed tracking-[-0.015em] text-balance sm:text-xl">{profile.about}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-x-7">
-            <a href={`mailto:${profile.email}`} className={buttonVariants({ size: "lg", className: "contact-link" })}>
-              <MailIcon aria-hidden className="size-[1.125rem]" /> Email me
+            <a
+              href={profile.links.resume}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={buttonVariants({ size: "lg", className: "contact-link" })}
+            >
+              <FileTextIcon aria-hidden className="size-[1.125rem]" /> Résumé
             </a>
             <SocialLinks labeled className="flex items-center gap-4 sm:gap-7" />
           </div>
