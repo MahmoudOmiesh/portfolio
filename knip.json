@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [".agents/**"],
+  "ignoreIssues": {
+    "src/components/ui/**": ["exports"],
+    "tools/oxlint/anti-slop/**": ["exports", "types"]
+  },
+  "ignoreDependencies": ["@fontsource/schibsted-grotesk", "@tanstack/intent"],
+  "ignoreBinaries": ["tectonic", "pdffonts", "magick"]
+}

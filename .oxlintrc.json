@@ -3,13 +3,40 @@
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
   "jsPlugins": [{ "name": "anti-slop", "specifier": "./tools/oxlint/anti-slop/index.ts" }],
   "categories": { "correctness": "error" },
+  "options": { "reportUnusedDisableDirectives": "error" },
   "rules": {
     "oxc/no-accumulating-spread": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useCallback", "forwardRef"],
+            "message": "Hooks read their latest callback through useEffectEvent, so callers never memoise one; refs are ordinary props."
+          }
+        ]
+      }
+    ],
+    "react/exhaustive-deps": "error",
+    "react/set-state-in-effect": "error",
+    "react/forbid-dom-props": [
+      "error",
+      {
+        "forbid": [
+          { "propName": "target", "message": "Use ExternalLink." },
+          {
+            "propName": "suppressHydrationWarning",
+            "message": "Hydrate from a build-time value or a useSyncExternalStore server snapshot."
+          }
+        ]
+      }
+    ],
     "react/rules-of-hooks": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/ban-ts-comment": "error",
-    "jsx-a11y/media-has-caption": "off",
     "anti-slop/no-array-filter-map": "error",
     "anti-slop/no-reduce-accumulator-copy": "error",
     "anti-slop/no-chained-type-assertions": "error",
@@ -29,20 +56,17 @@
     "anti-slop/require-readable-spacing": "error",
     "anti-slop/require-safety-comment-for-type-assertion": "error"
   },
+  "overrides": [
+    {
+      "files": ["src/components/external-link.tsx", "src/components/nile/nile-scene.tsx"],
+      "rules": { "react/forbid-dom-props": "off" }
+    }
+  ],
   "ignorePatterns": [
     "src/routeTree.gen.ts",
     "src/components/ui/**",
-    ".agent/**",
     ".agents/**",
     ".claude/**",
-    ".codex/**",
-    ".continue/**",
-    ".cursor/**",
-    ".gemini/**",
-    ".opencode/**",
-    ".pi/**",
-    ".roo/**",
-    ".windsurf/**",
     "tools/oxlint/anti-slop/**"
   ]
 }

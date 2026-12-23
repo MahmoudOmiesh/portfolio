@@ -14,10 +14,14 @@ pre-commit:
     - name: og
       glob:
         - "src/components/nile/scene.ts"
-        - "src/components/dither.ts"
         - "src/content/profile.ts"
         - "scripts/og.tsx"
       run: bun run og && git add src/assets/opengraph-image.png public/favicon.svg public/favicon.ico
     - name: oxfmt
       run: bun oxfmt --write --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+commit-msg:
+  jobs:
+    - name: no agent attribution
+      run: "! grep -iE '^co-authored-by:|generated with' {1}"
+      fail_text: "Drop the Co-Authored-By trailer and any agent attribution."

@@ -1,5 +1,13 @@
 {
   "ignore": {
-    "files": ["tools/**", ".output/**", ".claude/**", ".agents/**", "src/components/ui/**", "src/routeTree.gen.ts"]
+    "files": [
+      "tools/**",
+      ".output/**",
+      ".shots/**",
+      ".claude/**",
+      ".agents/**",
+      "src/components/ui/**",
+      "src/routeTree.gen.ts"
+    ]
   }
 }
