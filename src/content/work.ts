@@ -2,7 +2,6 @@ export type Cover = {
   src: string;
   width: number;
   height: number;
-  position?: string;
   phone?: { zoom: number; origin: string };
 };
 

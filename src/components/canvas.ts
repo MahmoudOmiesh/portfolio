@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 
 export type Frame<Props> = {
   now: number;
@@ -20,14 +20,11 @@ export function useCanvas<Props>(
   props: Props,
 ) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const init = useRef(setup);
-  const latest = useRef(props);
   const redraw = useRef<() => void>(undefined);
+  const start = useEffectEvent(setup);
+  const latestProps = useEffectEvent(() => props);
 
-  useEffect(() => {
-    latest.current = props;
-    redraw.current?.();
-  }, [props]);
+  useEffect(() => redraw.current?.(), [props]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -35,7 +32,7 @@ export function useCanvas<Props>(
 
     if (!canvas || !context) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const { frame, resize, onPointer } = init.current(canvas, context);
+    const { frame, resize, onPointer } = start(canvas, context);
     let pointer: Frame<Props>["pointer"];
     let handle = 0;
     let last = 0;
@@ -43,8 +40,8 @@ export function useCanvas<Props>(
     function draw(now: number) {
       frame(
         still
-          ? { now: 0, elapsed: Infinity, pointer, props: latest.current }
-          : { now, elapsed: Math.min(64, now - last), pointer, props: latest.current },
+          ? { now: 0, elapsed: Infinity, pointer, props: latestProps() }
+          : { now, elapsed: Math.min(64, now - last), pointer, props: latestProps() },
       );
       last = now;
     }
@@ -80,8 +77,6 @@ export function useCanvas<Props>(
       draw(performance.now());
     });
 
-    const minute = still ? setInterval(redrawStill, 60_000) : undefined;
-
     redraw.current = redrawStill;
     intersection.observe(canvas);
     resizer.observe(canvas);
@@ -93,7 +88,6 @@ export function useCanvas<Props>(
       intersection.disconnect();
       resizer.disconnect();
       cancelAnimationFrame(handle);
-      clearInterval(minute);
       canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);

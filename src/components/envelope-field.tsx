@@ -1,7 +1,9 @@
 import { ease, useCanvas, type Frame } from "@/components/canvas";
-import { threshold } from "@/components/dither";
 
 const cell = 7;
+
+const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((value) => (value + 0.5) / 16);
+const threshold = (x: number, y: number) => bayer[(y & 3) * 4 + (x & 3)];
 
 const envelope = [
   "XXXXXXXXXXXXXXXXX",

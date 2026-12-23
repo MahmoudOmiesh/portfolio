@@ -1,5 +1,5 @@
 import schibstedGrotesk from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
-import { HeadContent, Link, Outlet, Scripts, createRootRoute, useLocation } from "@tanstack/react-router";
+import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
@@ -66,15 +66,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 }
 
 function Layout({ children }: { children: React.ReactNode }) {
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const router = useRouter();
   const main = useRef<HTMLElement>(null);
-  const previousPath = useRef(pathname);
 
-  useEffect(() => {
-    if (pathname === previousPath.current) return;
-    previousPath.current = pathname;
-    main.current?.focus({ preventScroll: true });
-  }, [pathname]);
+  useEffect(
+    () =>
+      router.subscribe("onRendered", ({ fromLocation, pathChanged }) => {
+        if (fromLocation && pathChanged) main.current?.focus({ preventScroll: true });
+      }),
+    [router],
+  );
 
   return (
     <div className="flex min-h-svh flex-col">

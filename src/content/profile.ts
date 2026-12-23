@@ -1,5 +1,3 @@
-const email = "mahmoud@omiesh.dev";
-
 export const profile = {
   name: "Mahmoud Omiesh",
   role: "Software engineer",
@@ -15,7 +13,7 @@ export const profile = {
     linkedin: "https://linkedin.com/in/mahmoud-omiesh",
     resume: "/resume.pdf",
   },
-  email,
+  email: "mahmoud@omiesh.dev",
   cta: "Hiring, or curious about any of this?",
   copyright: "Mahmoud A. Omiesh. All rights reserved.",
 } as const;

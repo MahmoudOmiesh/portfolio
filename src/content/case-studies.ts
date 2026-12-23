@@ -18,30 +18,30 @@ export type CaseStudy = {
   description: string;
 };
 
-export const caseStudies: CaseStudy[] = [
+const caseStudy = (
+  to: CaseStudy["to"],
+  { slug, title, cover }: Pick<CaseStudy, "slug" | "title" | "cover">,
+  about: Pick<CaseStudy, "heading" | "details" | "site" | "description">,
+): CaseStudy => ({ to, slug, path: to.replace("$slug", slug), title, cover, ...about });
+
+export const caseStudies = [
   ...jobs.flatMap((job) =>
-    job.stories.map(({ slug, title, cover }): CaseStudy => ({
-      to: "/work/$slug",
-      slug,
-      path: `/work/${slug}`,
-      title,
-      cover,
-      heading: job.company,
-      details: [job.role, job.location, job.period],
-      site: job.site,
-      description: job.description,
-    })),
+    job.stories.map((story) =>
+      caseStudy("/work/$slug", story, {
+        heading: job.company,
+        details: [job.role, job.location, job.period],
+        site: job.site,
+        description: job.description,
+      }),
+    ),
   ),
-  ...projects.map(({ slug, title, cover, kind, year, summary }): CaseStudy => ({
-    to: "/projects/$slug",
-    slug,
-    path: `/projects/${slug}`,
-    title,
-    cover,
-    heading: kind,
-    details: [year],
-    description: summary,
-  })),
+  ...projects.map((project) =>
+    caseStudy("/projects/$slug", project, {
+      heading: project.kind,
+      details: [project.year],
+      description: project.summary,
+    }),
+  ),
 ];
 
 export function findCaseStudy(to: CaseStudy["to"], slug: string) {

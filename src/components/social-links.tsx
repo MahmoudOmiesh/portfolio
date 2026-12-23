@@ -1,5 +1,6 @@
 import { FileTextIcon, createLucideIcon } from "lucide-react";
 
+import { ExternalLink } from "@/components/external-link";
 import { buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { profile } from "@/content/profile";
@@ -26,44 +27,43 @@ const socials = [
   { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedinIcon },
 ];
 
-const links = [...socials, { label: "Résumé", href: profile.links.resume, Icon: FileTextIcon }];
+export function SocialLinks() {
+  return (
+    <ul className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-7">
+      {socials.map(({ label, href, Icon }) => (
+        <li key={label}>
+          <ExternalLink
+            href={href}
+            className="flex items-center gap-2 py-3 text-[0.9375rem] font-semibold underline-offset-4 hover:underline"
+          >
+            <Icon aria-hidden className="size-[1.125rem]" />
+            {label}
+          </ExternalLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-export function SocialLinks({ className, labeled = false }: { className?: string; labeled?: boolean }) {
-  if (labeled)
-    return (
-      <ul className={className}>
-        {socials.map(({ label, href, Icon }) => (
-          <li key={label}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="flex items-center gap-2 py-3 text-[0.9375rem] font-semibold underline-offset-4 hover:underline"
-            >
-              <Icon aria-hidden className="size-[1.125rem]" />
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    );
-
+export function SocialIcons() {
   return (
     <TooltipProvider delay={200}>
-      <ul className={className}>
-        {links.map(({ label, href, Icon }) => (
-          <li key={label}>
-            <Tooltip>
-              <TooltipTrigger
-                render={<a href={href} target="_blank" rel="noreferrer noopener" aria-label={label} />}
-                className={buttonVariants({ variant: "ghost", size: "icon", className: "pointer-coarse:size-11" })}
-              >
-                <Icon aria-hidden />
-              </TooltipTrigger>
-              <TooltipContent>{label}</TooltipContent>
-            </Tooltip>
-          </li>
-        ))}
+      <ul className="-mr-2 flex gap-1">
+        {[...socials, { label: "Résumé", href: profile.links.resume, Icon: FileTextIcon }].map(
+          ({ label, href, Icon }) => (
+            <li key={label}>
+              <Tooltip>
+                <TooltipTrigger
+                  render={<ExternalLink href={href} aria-label={label} />}
+                  className={buttonVariants({ variant: "ghost", size: "icon", className: "pointer-coarse:size-11" })}
+                >
+                  <Icon aria-hidden />
+                </TooltipTrigger>
+                <TooltipContent>{label}</TooltipContent>
+              </Tooltip>
+            </li>
+          ),
+        )}
       </ul>
     </TooltipProvider>
   );

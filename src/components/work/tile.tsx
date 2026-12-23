@@ -28,7 +28,6 @@ export function Tile({
               width={cover.width}
               height={cover.height}
               loading={loading}
-              style={{ objectPosition: cover.position }}
               className="block aspect-16/10 w-full object-cover object-top"
             />
           </div>

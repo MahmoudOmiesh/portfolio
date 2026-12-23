@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileTextIcon } from "lucide-react";
 
+import { ExternalLink } from "@/components/external-link";
 import { NileScene } from "@/components/nile/nile-scene";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button";
@@ -33,15 +34,13 @@ function Hero() {
           {profile.role}
         </p>
         <div className="hero-actions mt-[clamp(0.75rem,2svh,1.375rem)] flex motion-safe:animate-hero-enter flex-wrap items-center justify-center gap-x-4 motion-safe:[animation-delay:150ms] sm:gap-x-7">
-          <a
+          <ExternalLink
             href={profile.links.resume}
-            target="_blank"
-            rel="noreferrer noopener"
             className={buttonVariants({ size: "lg", className: "contact-link shadow-sm" })}
           >
             <FileTextIcon aria-hidden className="size-[1.125rem]" /> Résumé
-          </a>
-          <SocialLinks labeled className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-7" />
+          </ExternalLink>
+          <SocialLinks />
         </div>
       </div>
     </header>
@@ -54,7 +53,7 @@ function Home() {
       <Hero />
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <section aria-labelledby="work" className="pt-24">
-          <h2 id="work" className="section-title mb-7 border-b border-dashed border-foreground/25 pb-4">
+          <SectionTitle id="work">
             <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
               <path fill="#ffae73" d="M1 5h16v10H1z" />
               <path
@@ -63,7 +62,7 @@ function Home() {
               />
             </svg>
             Work
-          </h2>
+          </SectionTitle>
           <ol className="flex flex-col gap-16 md:gap-24">
             {jobs.map((job, jobIndex) => (
               <Row
@@ -85,13 +84,13 @@ function Home() {
           </ol>
         </section>
         <section aria-labelledby="projects" className="mt-20 sm:mt-24">
-          <h2 id="projects" className="section-title mb-7 border-b border-dashed border-foreground/25 pb-4">
+          <SectionTitle id="projects">
             <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
               <path fill="#aa99ed" d="M1 2h6v2h10v10H1z" />
               <path fillRule="evenodd" d="M1 1h6v1h1v1h9v1h1v10h-1v1H1v-1H0V2h1zm1 2v3h14V5H7V4H6V3zm0 5v5h14V8z" />
             </svg>
             Projects
-          </h2>
+          </SectionTitle>
           <ul className="flex flex-col gap-16 md:gap-24">
             {projects.map((project) => (
               <Row key={project.slug} heading={project.kind} details={[project.year]} description={project.summary}>
@@ -102,6 +101,17 @@ function Home() {
         </section>
       </div>
     </>
+  );
+}
+
+function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2
+      id={id}
+      className="mb-7 flex items-center gap-3 border-b border-dashed border-foreground/25 pb-4 text-4xl font-bold tracking-[-0.045em] sm:text-[2.625rem]"
+    >
+      {children}
+    </h2>
   );
 }
 

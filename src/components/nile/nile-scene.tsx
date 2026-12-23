@@ -9,18 +9,22 @@ import { profile } from "@/content/profile";
 
 import { drawScene, height, horizon, isNight, rippleDuration, width, type Ripple } from "./scene";
 
-const format = new Intl.DateTimeFormat("en-GB", {
+const clockOptions = {
   timeZone: profile.location.timeZone,
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-});
+} as const;
 
-function localHour() {
-  const [hour, minute] = format.format(Date.now()).split(":").map(Number);
+const clock = new Intl.DateTimeFormat("en-GB", clockOptions);
+
+function readHour(clock: Intl.DateTimeFormat) {
+  const [hour, minute] = clock.format().split(":").map(Number);
 
   return hour + minute / 60;
 }
+
+const localHour = () => readHour(clock);
 
 function subscribeToMinute(update: () => void) {
   let timer: ReturnType<typeof setTimeout>;
@@ -47,10 +51,10 @@ function clockTime(hour: number) {
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "am" : "pm"}`;
 }
 
-// The page is prerendered, so this picks the hero's day or night colours before the first paint.
-const paintBeforeHydration = `{
-  const [hour, minute] = new Intl.DateTimeFormat("en-GB", { timeZone: "${profile.location.timeZone}", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format().split(":").map(Number);
-  document.currentScript.previousElementSibling.toggleAttribute("data-night", (${isNight})(hour + minute / 60));
+// Runs as source text in the prerendered page, so readHour and isNight can't reference anything outside themselves.
+const setNightBeforeHydration = `{
+  const hour = (${readHour})(new Intl.DateTimeFormat("en-GB", ${JSON.stringify(clockOptions)}));
+  document.currentScript.previousElementSibling.toggleAttribute("data-night", (${isNight})(hour));
 }`;
 
 const turn = (from: number, to: number) => ((to - from + 36) % 24) - 12;
@@ -125,7 +129,7 @@ export function NileScene() {
         suppressHydrationWarning
         className="absolute inset-0 -z-10 size-full [image-rendering:pixelated]"
       />
-      <ScriptOnce>{paintBeforeHydration}</ScriptOnce>
+      <ScriptOnce>{setNightBeforeHydration}</ScriptOnce>
       <Popover>
         <PopoverTrigger
           disabled={hour === null}

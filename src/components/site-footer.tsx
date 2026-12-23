@@ -1,8 +1,8 @@
 import { CheckIcon, CopyIcon, MailIcon } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 import { EnvelopeField } from "@/components/envelope-field";
-import { SocialLinks } from "@/components/social-links";
+import { SocialIcons } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 
@@ -16,8 +16,6 @@ export function SiteFooter() {
   const [status, setStatus] = useState<"copied" | "selected" | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copied = status === "copied";
-
-  useEffect(() => () => clearTimeout(timeout.current), []);
 
   async function copyEmail(event: React.MouseEvent<HTMLButtonElement>) {
     const button = event.currentTarget;
@@ -37,7 +35,7 @@ export function SiteFooter() {
   const year = useSyncExternalStore(
     subscribe,
     () => new Date().getFullYear(),
-    () => null,
+    () => __BUILD_YEAR__,
   );
 
   return (
@@ -80,9 +78,9 @@ export function SiteFooter() {
       </div>
       <div className="mt-16 flex items-center justify-between gap-4 text-sm text-muted-foreground sm:mt-20">
         <p>
-          &copy; {year ?? __BUILD_YEAR__} {profile.copyright}
+          &copy; {year} {profile.copyright}
         </p>
-        <SocialLinks className="-mr-2 flex gap-1" />
+        <SocialIcons />
       </div>
     </footer>
   );
