@@ -4,10 +4,44 @@
 @import "@fontsource-variable/schibsted-grotesk";
 @import "@fontsource-variable/pixelify-sans";
 
+/* Measured against the site's own copy, so swapping in Schibsted Grotesk doesn't move text. */
+@font-face {
+  font-family: "Schibsted Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 400 500;
+  size-adjust: 104%;
+  ascent-override: 94%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 101%;
+  ascent-override: 96.7%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-hero-enter: hero-enter 600ms var(--ease-out-strong) both;
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(4px);
+    }
+  }
+}
+
 @theme inline {
   --font-pixel: "Pixelify Sans Variable", monospace;
   --font-heading: var(--font-sans);
-  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk Fallback", system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -89,9 +123,16 @@
   }
   html {
     @apply scroll-pt-8 font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background wrap-anywhere text-foreground;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  a,
+  button,
+  summary {
+    @apply touch-manipulation;
   }
   :focus-visible {
     @apply rounded-sm outline-2 outline-offset-2;
@@ -100,6 +141,102 @@
 
 .contact-link {
   @apply h-11 gap-2 rounded-full px-5 text-[0.9375rem] font-semibold;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nile-hero nav a:hover {
+    text-decoration: underline;
+  }
+}
+
+.nile-hero {
+  --hero-ink: #150e26;
+  --hero-paper: #fff7df;
+  background: #ffdbbc;
+  color: var(--hero-ink);
+  margin-inline: calc(-1 * env(safe-area-inset-left)) calc(-1 * env(safe-area-inset-right));
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-bottom: max(14rem, 42svh);
+
+  @media (width >= 40rem) {
+    padding-bottom: max(17rem, 51svh);
+  }
+
+  & :is(a, button) {
+    transition: scale 150ms var(--ease-out-strong);
+    outline-color: var(--hero-ink);
+  }
+
+  & :is(a, button):active {
+    scale: 0.97;
+  }
+
+  & .contact-link {
+    background: var(--hero-ink);
+    color: var(--hero-paper);
+  }
+}
+
+@media (hover: hover) {
+  .nile-hero .contact-link:hover {
+    background: color-mix(in srgb, var(--hero-ink) 90%, var(--hero-paper));
+  }
+}
+
+@media (width < 24rem) {
+  .hero-actions {
+    & a {
+      font-size: 0.875rem;
+      gap: 0.25rem;
+    }
+
+    & .contact-link {
+      padding-inline: 0.875rem;
+    }
+  }
+}
+
+@media (width < 22rem) {
+  .hero-actions svg {
+    display: none;
+  }
+}
+
+.nile-hero:has(canvas[data-night]) {
+  --hero-ink: #fff7df;
+  --hero-paper: #150e26;
+  background: #101741;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(#10174166 44%, transparent 63%);
+
+    @media (width < 56.25rem) or (height < 42.5rem) {
+      background: linear-gradient(#10174173 59%, transparent 74%);
+    }
+  }
+}
+
+.time-dial {
+  background: repeating-linear-gradient(to right, var(--muted-foreground) 0 3px, transparent 3px 7px) center / 100% 3px
+    no-repeat;
+}
+
+@utility pixel-sun {
+  @apply size-[16px] appearance-none rounded-none border-0 bg-brand;
+  clip-path: path("M4 0H12V2H14V4H16V12H14V14H12V16H4V14H2V12H0V4H2V2H4Z");
+}
+
+.time-dial::-webkit-slider-thumb {
+  @apply pixel-sun;
+}
+
+.time-dial::-moz-range-thumb {
+  @apply pixel-sun;
 }
 
 @utility section-title {
@@ -111,7 +248,7 @@
 }
 
 @utility link {
-  @apply underline decoration-muted-foreground/80 decoration-2 underline-offset-4 transition-colors hover:decoration-brand;
+  @apply underline decoration-muted-foreground/80 decoration-2 underline-offset-4 transition-colors hover:decoration-brand active:decoration-brand;
 }
 
 ::view-transition-group(*) {
@@ -135,7 +272,6 @@
   ::before,
   ::after {
     animation-duration: 0s !important;
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
   }
 }

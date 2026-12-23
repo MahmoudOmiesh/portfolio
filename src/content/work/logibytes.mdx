@@ -1,65 +1,79 @@
-Logibytes is a logistics software company in Saudi Arabia. I'm a software engineer there, and I built two of its web apps from scratch, the fleet portal and the merchant portal. Both work in Arabic and English, and the whole layout flips to right to left in Arabic.
+I built the fleet portal from scratch for Logibytes, a logistics company in Saudi Arabia. Dispatchers use it every day to manage 60 trucks. The whole portal works in Arabic and English.
+
+The drivers, orders and trips in these screenshots are made up.
+
+## The dispatch dashboard
+
+A truck has been waiting nearly four hours at pickup. Another is already loaded, but the driver still needs a delivery address.
+
+I brought nine kinds of tasks onto one dashboard and put stalled trips first. Dispatchers can set a destination, assign drivers or price an order right from the list.
+
+<Screens
+  src="/logibytes/overview.webp"
+  width={2280}
+  height={1656}
+  alt="The dashboard lists two stalled trips, a driver request and three work orders beside a map of the fleet in Riyadh."
+  caption="Order #1842 needs two drivers to pick up gravel from Al Sulay Yard."
+/>
+
+## Assigning drivers
+
+Dispatchers can pick trucks directly on the live map. They can also offer a pickup to nearby drivers and see how many would get the offer as they adjust the search radius.
+
+<Screens
+  src="/logibytes/dispatch.webp"
+  width={2208}
+  height={1380}
+  alt="Two trucks are selected on the map near the pickup for order #1842. The list beside it shows each driver's distance from the pickup and who's already on a trip."
+  caption="Faris and Hadi are 3 km and 5 km from the pickup. The dispatcher can assign both at once."
+/>
+
+## Splitting a delivery
+
+The 360 tons of gravel are going to three sites. I built a planner that checks that the quantities add up and shows how much each site has received as the trucks make their trips.
+
+<Screens
+  src="/logibytes/plan.webp"
+  width={2100}
+  height={1096}
+  alt="A map connects Al Sulay Yard to three delivery sites. The planner divides the order into 180, 120 and 60 tons and shows progress at each site."
+  caption="The trucks have delivered 264 tons. Another 48 tons are on the road and 48 are still at the yard."
+/>
+
+## Following a truck
+
+Dispatchers can follow a truck live or replay a past day. The timeline separates time on the road from time spent at each stop.
 
 <Screens
   src="/logibytes/live-map.webp"
-  width={2352}
-  height={1672}
-  alt="The fleet portal's live map of Riyadh, zoomed into one truck. A side panel shows the truck moving at 68 km/h, its driver, 46.5 km driven today and a timeline of drives and stops from 7:48 to 10:34 AM. The truck's route is drawn in blue across the map, with an orange dot at each stop."
-  caption="Following one truck through its day on the live map. The trucks, drivers and routes are made up."
+  width={2400}
+  height={1500}
+  alt="A blue line traces truck ABJ 2914 through Riyadh. Three black dots on the route mark the stops listed in the timeline."
+  caption="Faris stopped at 9:40 am for 38 minutes. He's back on the road at 58 km/h."
 />
 
-## The fleet portal
+## Vehicle inspections
 
-A company that runs its own delivery trucks has a lot to keep track of. It needs to know who its drivers are, which truck each one drives, whether the trucks pass their inspections, and where they are right now. The fleet portal is where the office team does all of that. I built it on my own, and it's in use.
-
-- **Drivers and vehicles.** The team adds drivers and trucks and assigns a driver to each truck. The forms check things like VINs and ID numbers, and warn when a licence or registration is about to expire.
-- **Inspections.** Drivers inspect their trucks from the drivers' app and send photos. The portal shows every inspection, flags the late ones, and shows how well each truck has kept up over time.
-- **Driver requests.** Drivers ask for things through the app, like a day off, a loan or fuel. Admins decide who approves each kind of request and in what order, for example a supervisor and then finance. Next to those steps there's a diagram of where a request goes, which redraws as they edit. Whoever's turn it is can approve the request or reject it with a reason. Drivers see each kind of request in their own language, which can be Arabic, English, Urdu, Hindi, Nepali or Twi.
-- **A live map.** Every truck is on one map. Clicking a truck zooms into it and lays out its day as drives and stops, and you can replay the day.
+Drivers submit inspections from their phones. The fleet team can open a truck's record to see which checks are overdue and where drivers reported defects.
 
 <Screens
-  src="/logibytes/request-editor.webp"
-  width={2080}
-  height={1528}
-  alt="Setting up a salary advance request. The form lists three approval steps, Supervisor, Fleet manager and Finance. Beside it, a diagram shows the request going from the driver through each step to Approved, and a Reject with reason line from every step to Rejected."
-  caption="Setting up who approves a salary advance, with the diagram next to the steps."
+  src="/logibytes/inspections.webp"
+  width={1820}
+  height={864}
+  alt="The truck's inspection history shows 64 of 68 checks submitted, two defects and one overdue check. The list breaks down completion rates by inspection type."
+  caption="The driver submitted every pre-trip checklist in the last 30 days, but the tire check is overdue."
 />
+
+## Driver requests
+
+Drivers can ask for time off, fuel or a salary advance. I built an editor so HR can set up each form in Arabic and English and choose who approves it, in what order.
 
 <Screens
   src="/logibytes/request-editor-ar.webp"
-  width={2080}
-  height={1528}
-  alt="The same request type editor in Arabic. The whole screen is mirrored, with the form on the right and the diagram on the left, and Rejected now sits on the left side of the diagram."
-  caption="The same screen in Arabic, mirrored right to left, diagram included."
+  width={1420}
+  height={1240}
+  alt="The right-to-left editor shows the Arabic and English names for a salary advance, a required message, optional attachments and three approval steps."
+  caption="The salary advance on the dashboard is at step two. The supervisor has approved it, the fleet manager is next and finance signs off last."
 />
 
-## The merchant portal
-
-When an online store sells something, it has to get the order to the customer. The merchant portal is the website where a store sends its orders out for delivery.
-
-- **Creating a shipment.** A six-step form takes the parcel's details, the pickup and delivery addresses on a map, and the item list. Then it shows the shipping prices to choose from.
-- **Connecting a store.** A store on Zid or Salla, two Saudi store builders, can connect it to the portal.
-- **The wallet.** The store tops up credit, and sees the cash its customers paid the driver on delivery. It can ask to withdraw that cash to its bank account.
-- **Managing shipments.** The store sees all its shipments, filters them by status, and can edit or cancel one.
-
-<Screens
-  src="/logibytes/shipping-rates.webp"
-  width={1788}
-  height={1170}
-  alt="Step 5 of 6 in the create shipment form, Shipping Rate. A table compares four services, Same-Day Express at 55 SAR, Next-Day Delivery at 41 SAR, Standard at 33 SAR and Locker Pickup Point at 30 SAR, with Next-Day Delivery selected."
-  caption="Choosing a shipping rate for a cash-on-delivery order. The prices are made up."
-/>
-
-<Screens
-  src="/logibytes/wallet.webp"
-  width={1996}
-  height={1312}
-  alt="The merchant wallet, with cards for an upcoming transfer of 3,000 SAR, a cash-on-delivery balance of 8,460 SAR, 21,500 SAR withdrawn and 1,250 SAR of credit. Below is a list of transactions, mostly cash collected from shipments, plus one 5,000 SAR withdrawal."
-  caption="A store's wallet, with the cash collected on delivery and what it has withdrawn. The figures are made up."
-/>
-
-I also worked on the operator portal, which the delivery team itself uses. That was mostly fixes and new modules, like a reports builder.
-
-**Stack.** React, Vite, React Router, TanStack Query and Table, React Hook Form with Zod, Tailwind with shadcn/ui, i18next, React Flow, and MapLibre for the map.
-
-**Link.** [logibytes.sa](https://logibytes.sa/en/)
+**Stack.** React, Vite, React Router, TanStack Query and Table, React Hook Form with Zod, Tailwind with shadcn/ui, i18next, and Google Maps.

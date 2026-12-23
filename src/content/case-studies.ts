@@ -14,6 +14,7 @@ export type CaseStudy = {
   cover: Cover;
   heading: string;
   details: string[];
+  site?: string;
   description: string;
 };
 
@@ -27,6 +28,7 @@ export const caseStudies: CaseStudy[] = [
       cover,
       heading: job.company,
       details: [job.role, job.location, job.period],
+      site: job.site,
       description: job.description,
     })),
   ),

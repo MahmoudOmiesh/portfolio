@@ -9,7 +9,7 @@ import { articles, type Article } from "@/content/articles";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { profile } from "@/content/profile";
 
-export function StoryArticle({ study: { slug, path, title, heading, details } }: { study: CaseStudy }) {
+export function StoryArticle({ study: { slug, path, title, heading, details, site } }: { study: CaseStudy }) {
   const { default: Content, headings } = articles[`.${path}.mdx`];
   const next = caseStudies[(caseStudies.findIndex((study) => study.path === path) + 1) % caseStudies.length];
 
@@ -17,11 +17,11 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
     <article className="mx-auto max-w-6xl px-5 pt-6 sm:px-10 sm:pt-10">
       <Link
         to="/"
-        className="group mb-10 inline-flex items-center gap-2 font-pixel text-lg font-medium transition-colors hover:text-brand sm:mb-14"
+        className="group -mt-2 mb-8 inline-flex items-center gap-2 py-2 font-pixel text-lg font-medium transition-colors hover:text-brand active:text-brand sm:mb-12"
       >
         <ArrowLeftIcon
           aria-hidden
-          className="size-4 transition-transform duration-150 ease-out group-hover:-translate-x-0.5"
+          className="size-4 transition-transform duration-150 ease-out-strong motion-safe:group-hover:-translate-x-0.5"
         />
         {profile.name}
       </Link>
@@ -38,6 +38,11 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
           {details.map((detail) => (
             <p key={detail}>{detail}</p>
           ))}
+          {site && (
+            <a href={site} target="_blank" rel="noreferrer" className="link text-foreground">
+              {new URL(site).hostname}
+            </a>
+          )}
           {headings.length > 0 && (
             <>
               <SectionNav headings={headings} />
@@ -46,7 +51,7 @@ export function StoryArticle({ study: { slug, path, title, heading, details } }:
           )}
         </aside>
 
-        <div className="text-lg leading-relaxed text-foreground/90 md:col-span-2">
+        <div className="min-w-0 text-lg leading-relaxed text-foreground/90 md:col-span-2">
           <Content components={prose} />
         </div>
       </div>
@@ -105,11 +110,14 @@ function SectionMenu({ headings }: { headings: Article["headings"] }) {
 
   return (
     <details ref={ref} className="group mt-6 border-y md:hidden">
-      <summary className="flex cursor-pointer list-none items-center justify-between py-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-3 select-none active:text-foreground [&::-webkit-details-marker]:hidden">
         Contents
-        <ChevronDownIcon aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+        <ChevronDownIcon
+          aria-hidden
+          className="size-4 transition-transform duration-150 ease-out-strong group-open:rotate-180"
+        />
       </summary>
-      <ul className="space-y-2 pb-4">
+      <ul className="pb-2">
         {headings.map(({ id, text }) => (
           <li key={id}>
             <a
@@ -117,7 +125,7 @@ function SectionMenu({ headings }: { headings: Article["headings"] }) {
               onClick={() => {
                 if (ref.current) ref.current.open = false;
               }}
-              className="block transition-colors hover:text-foreground"
+              className="block py-2.5 transition-colors hover:text-foreground active:text-foreground"
             >
               {text}
             </a>

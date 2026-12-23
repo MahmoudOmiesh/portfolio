@@ -16,6 +16,6 @@ export const projects: Project[] = [
     kind: "Personal project",
     year: "2025",
     summary: "A local-first note-taking app, with a custom text editor",
-    cover: { src: "/inscribe/cover.webp", width: 2400, height: 1500, phone: { zoom: 1.6, origin: "76% 30%" } },
+    cover: { src: "/inscribe/cover.webp", width: 2220, height: 1388, phone: { zoom: 1.4, origin: "88% 30%" } },
   },
 ];

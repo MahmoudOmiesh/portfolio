@@ -10,8 +10,6 @@ export const profile = {
     description:
       "Software engineer who likes owning a feature from start to finish, from the database to the last detail on screen.",
   },
-  about:
-    "I build web apps, and I like owning a feature from start to finish, from the database to the last detail on screen. I'm open to remote roles, or to relocating for the right one.",
   links: {
     github: "https://github.com/MahmoudOmiesh",
     linkedin: "https://linkedin.com/in/mahmoud-omiesh",

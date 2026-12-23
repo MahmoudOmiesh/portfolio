@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRightIcon, FileTextIcon } from "lucide-react";
+import { FileTextIcon } from "lucide-react";
 
 import { NileScene } from "@/components/nile/nile-scene";
 import { SocialLinks } from "@/components/social-links";
@@ -17,25 +17,32 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   return (
-    <header className="relative isolate h-[26rem] bg-[#ffdbbc] text-[#211932] has-[canvas[data-night]]:text-[#fff7df] sm:h-[clamp(23rem,36.67vw,39rem)]">
-      <NileScene />
-      <nav
-        aria-label="Main"
-        className="relative mx-auto flex w-fit items-center gap-5 pt-5 text-sm font-semibold lg:pt-7 sm:gap-9 sm:text-base [&_a]:py-2 [&_a:hover]:underline [&_a]:underline-offset-4"
-      >
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href={profile.links.resume} target="_blank" rel="noreferrer" className="flex items-center gap-1">
-          Résumé <ArrowUpRightIcon aria-hidden className="size-4" />
-        </a>
-      </nav>
-      <div className="pointer-events-none absolute inset-x-0 top-[39%] -translate-y-1/2 text-center sm:top-[34%]">
-        <h1 className="mx-auto text-[clamp(3rem,14.5vw,4.25rem)] leading-[0.98] font-[750] tracking-[-0.05em] [word-spacing:0.04em] text-balance max-sm:max-w-[6em] sm:text-[min(7vw,7.5rem)]">
+    <header className="nile-hero relative isolate flex min-h-[max(34rem,100svh)] flex-col">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 px-[4vw] pt-[clamp(0.5rem,2.5svh,2.5rem)] text-sm font-semibold sm:text-base">
+        <NileScene />
+        <nav aria-label="Main" className="flex flex-wrap gap-x-4 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+        </nav>
+      </div>
+      <div className="mx-auto my-auto px-4 pt-3 text-center">
+        <h1 className="mx-auto motion-safe:animate-hero-enter text-[clamp(2rem,10.3vw,3rem)] leading-[1.06] font-[690] tracking-[-0.048em] text-balance sm:text-[clamp(2.875rem,min(5.5vw,7.2svh),4.25rem)]">
           {profile.name}
         </h1>
-        <p className="mt-3 text-xl font-medium tracking-tight sm:text-[clamp(1.25rem,1.75vw,1.875rem)]">
+        <p className="mt-1.5 motion-safe:animate-hero-enter text-lg leading-tight font-[550] tracking-tight motion-safe:[animation-delay:60ms] sm:text-[1.3125rem]">
           {profile.role}
         </p>
+        <div className="hero-actions mt-[clamp(0.75rem,2svh,1.375rem)] flex motion-safe:animate-hero-enter flex-wrap items-center justify-center gap-x-4 motion-safe:[animation-delay:150ms] sm:gap-x-7">
+          <a
+            href={profile.links.resume}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={buttonVariants({ size: "lg", className: "contact-link shadow-sm" })}
+          >
+            <FileTextIcon aria-hidden className="size-[1.125rem]" /> Résumé
+          </a>
+          <SocialLinks labeled className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-7" />
+        </div>
       </div>
     </header>
   );
@@ -46,22 +53,7 @@ function Home() {
     <>
       <Hero />
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
-        <div className="mx-auto max-w-[39rem] py-10 text-center sm:py-11">
-          <p className="text-lg leading-relaxed tracking-[-0.015em] text-balance sm:text-xl">{profile.about}</p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-x-7">
-            <a
-              href={profile.links.resume}
-              target="_blank"
-              rel="noreferrer noopener"
-              className={buttonVariants({ size: "lg", className: "contact-link" })}
-            >
-              <FileTextIcon aria-hidden className="size-[1.125rem]" /> Résumé
-            </a>
-            <SocialLinks labeled className="flex items-center gap-4 sm:gap-7" />
-          </div>
-        </div>
-
-        <section aria-labelledby="work" className="mt-4">
+        <section aria-labelledby="work" className="pt-24">
           <h2 id="work" className="section-title mb-7 border-b border-dashed border-foreground/25 pb-4">
             <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
               <path fill="#ffae73" d="M1 5h16v10H1z" />
@@ -75,7 +67,7 @@ function Home() {
           <ol className="flex flex-col gap-16 md:gap-24">
             {jobs.map((job, jobIndex) => (
               <Row
-                key={job.company}
+                key={`${job.company} ${job.period}`}
                 heading={job.company}
                 details={[job.role, job.period]}
                 description={job.description}
@@ -126,14 +118,14 @@ function Row({
 }) {
   return (
     <li className="grid gap-4 md:grid-cols-3 md:gap-8">
-      <div>
+      <div className="md:sticky md:top-8 md:self-start">
         <h3 className="text-2xl font-bold tracking-tight">{heading}</h3>
         <div className="mt-1 text-sm text-muted-foreground tabular-nums">
           {details.map((detail) => (
             <p key={detail}>{detail}</p>
           ))}
         </div>
-        <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-4 leading-relaxed text-pretty text-muted-foreground">{description}</p>
       </div>
       <div className="flex flex-col gap-10 md:col-span-2">{children}</div>
     </li>

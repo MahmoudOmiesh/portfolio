@@ -1,7 +1,10 @@
 export const width = 480;
 export const height = 176;
 
-const horizon = 138;
+export const horizon = 138;
+export const rippleDuration = 1.25;
+
+export type Ripple = { x: number; y: number; start: number };
 
 const day = [
   0xaadbf9, 0xffefd5, 0xffc79b, 0xffffff, 0xffefd6, 0xe59e83, 0xb08383, 0x826884, 0x505078, 0x263055, 0x161d38,
@@ -28,9 +31,21 @@ function mix(a: number, b: number, amount: number) {
   );
 }
 
+export const isNight = (hour: number) => hour < 5.25 || hour >= 18.8;
+
 const { round, sin, cos, abs, floor } = Math;
 
-export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: number, w = width, sky = 0) {
+export function drawScene(
+  pixels: Uint8ClampedArray,
+  hour: number,
+  seconds: number,
+  w = width,
+  sky = 0,
+  ripples: readonly Ripple[] = [],
+) {
+  const bottom = pixels.length / (4 * w) - sky;
+  const riverHeight = bottom - horizon;
+  const expanded = sky > 0;
   let seed = 17;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const xAt = (fraction: number) => round(w * fraction);
@@ -49,7 +64,7 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
   const sunY = 118 - round(abs(elevation) * 11);
 
   function line(x: number, y: number, length: number, color: number) {
-    if (y < -sky || y >= height) return;
+    if (y < -sky || y >= bottom) return;
     const end = Math.min(w, x + length);
 
     for (let i = ((y + sky) * w + Math.max(0, x)) * 4; i < ((y + sky) * w + end) * 4; i += 4) {
@@ -85,7 +100,12 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
     const row = (y + sky) / (height + sky);
     const margin = abs(x / w - 0.5);
 
-    if (dark && (row < 0.045 || (sky === 0 && row < 0.16 && margin > 0.25) || (row > 0.2 && margin > 0.35) || y > 88)) {
+    const openSky =
+      sky === 0
+        ? row < 0.045 || (row < 0.16 && margin > 0.25) || (row > 0.2 && margin > 0.35)
+        : row < 0.022 || (row > 0.13 && margin > (w < 360 ? 0.46 : 0.4)) || row > 0.72;
+
+    if (dark && (openSky || y > 88)) {
       const star = mix(middle, glow, (0.6 + shine * 0.38) * Math.min(1, -elevation * 4));
 
       if (i % 10 === 0) {
@@ -117,8 +137,16 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
       line(cx + round((random() - 0.65) * size * 7), y + round(random() * 5), round(size * random() * 3), cloud);
   }
 
-  clouds(xAt(0.04), 66, 12);
-  clouds(xAt(0.96), 54, 11);
+  if (expanded && w > 320) {
+    clouds(xAt(0.015), 42 - round(sky * 0.35), 17);
+    clouds(xAt(0.985), 30 - round(sky * 0.25), 19);
+  }
+
+  if (w > 320) {
+    clouds(xAt(0.04), 66, 12);
+    clouds(xAt(0.96), 54, 11);
+  }
+
   clouds(xAt(0.22), 96, 7);
   clouds(xAt(0.76), 89, 8);
   clouds(xAt(0.05), 107, 15);
@@ -183,8 +211,8 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
 
   rect(0, horizon - 2, w, 2, town);
 
-  for (let y = horizon; y < height; y++) {
-    const depth = (y - horizon) / (height - horizon);
+  for (let y = horizon; y < bottom; y++) {
+    const depth = (y - horizon) / riverHeight;
     const surface = mix(low, river, Math.sqrt(depth));
     line(0, y, w, surface);
 
@@ -200,6 +228,25 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
     for (let i = 0; i < 3; i++) {
       const dx = round((random() - 0.5) * spread * 2 + sin(y * 53 + i + seconds * 2) * 4);
       line(sunX + dx, y, round(random() * spread), mix(surface, glow, 0.2 + 0.8 * random()));
+    }
+  }
+
+  for (const ripple of ripples) {
+    const age = (seconds - ripple.start) / rippleDuration;
+    const radius = 3 + 26 * (1 - (1 - age) ** 2);
+
+    for (let dx = -floor(radius); dx <= radius; dx++) {
+      const dy = round(Math.sqrt(radius ** 2 - dx ** 2) * 0.26);
+
+      for (const side of [-1, 1]) {
+        const x = ripple.x + dx;
+        const y = ripple.y + dy * side;
+
+        if (x < 0 || x >= w || y < horizon || y >= bottom || sin(dx * 0.67 + side) < -0.65) continue;
+        const i = ((y + sky) * w + x) * 4;
+        const surface = (pixels[i] << 16) | (pixels[i + 1] << 8) | pixels[i + 2];
+        line(x, y, 1, mix(surface, glow, 1 - age));
+      }
     }
   }
 
@@ -226,6 +273,10 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
     }
   }
 
+  const leaf = mix(ink, bank, 0.8);
+  const petal = dark ? mix(glow, rose, 0.28) : red;
+  const slope = expanded ? (bottom - 151) * 12 : 255;
+
   for (const side of [-1, 1]) {
     const edge = (distance: number) => (side === -1 ? distance : w - 1 - distance);
 
@@ -242,8 +293,8 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
     palm(edge(xAt(0.012)), 162, 53, side * 2, ink);
 
     for (let i = 0; i < w * 0.35; i++) {
-      const y = round(151 + sin(i * 0.075) * 2 + random() * 3 + (i / w) ** 2 * 255);
-      rect(edge(i), y, 1, height - y, ink);
+      const y = round(151 + sin(i * 0.075) * 2 + random() * 3 + (i / w) ** 2 * slope);
+      rect(edge(i), y, 1, bottom - y, ink);
 
       if (i < w * 0.18) disc(edge(i), y - 1, round(random() * 6), ink);
 
@@ -256,10 +307,34 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
         }
       }
     }
+
+    if (expanded) {
+      for (let i = 0; i < w * 0.34; i++) {
+        const t = i / w;
+        const y = bottom - round((0.56 - 6.8 * t * t) * riverHeight + 2 * sin(0.24 * i) + random() * 3);
+        rect(edge(i), y, 1, bottom - y, ink);
+
+        if (random() > 0.33) continue;
+        const length = round(4 + random() * 15 * (1 - t * 2));
+        const lean = random() * 1.4 - 0.5;
+        const color = random() < 0.45 ? leaf : ink;
+
+        for (let j = 0; j < length; j++) {
+          line(edge(i + round((lean * j * j) / length)), y + 2 - j, j < length / 2 ? 2 : 1, color);
+        }
+
+        if (random() < 0.33) {
+          const x = edge(i + round(lean * length));
+          const tip = y - length + 2;
+          line(x - 1, tip, 3, petal);
+          line(x, tip - 1, 1, light);
+        }
+      }
+    }
   }
 
   const boat = xAt(0.45 + sin(seconds * 0.07) * 0.054);
-  const base = 156 + round(sin(seconds * 1.4) * 0.7);
+  const base = (expanded ? horizon + round(riverHeight * 0.4) : 156) + round(sin(seconds * 1.4) * 0.7);
 
   for (let i = 0; i < 10; i++)
     line(boat - 9 + round(random() * 11), base + 4 + i, round(random() * 14), i % 3 === 1 ? light : town);
@@ -289,6 +364,4 @@ export function drawScene(pixels: Uint8ClampedArray, hour: number, seconds: numb
     line(x, y + 1, 1, ink);
     line(x + 1, y, 2, ink);
   }
-
-  return top >> 16 < 137;
 }

@@ -49,14 +49,14 @@ export function SocialLinks({ className, labeled = false }: { className?: string
     );
 
   return (
-    <TooltipProvider>
+    <TooltipProvider delay={200}>
       <ul className={className}>
         {links.map(({ label, href, Icon }) => (
           <li key={label}>
             <Tooltip>
               <TooltipTrigger
                 render={<a href={href} target="_blank" rel="noreferrer noopener" aria-label={label} />}
-                className={buttonVariants({ variant: "ghost", size: "icon" })}
+                className={buttonVariants({ variant: "ghost", size: "icon", className: "pointer-coarse:size-11" })}
               >
                 <Icon aria-hidden />
               </TooltipTrigger>
