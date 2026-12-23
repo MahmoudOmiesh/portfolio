@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeftIcon, ChevronDownIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { Separator } from "@/components/ui/separator";
 import { prose } from "@/components/work/prose";
@@ -67,8 +67,28 @@ export function StoryArticle({ study: { slug, path, title, heading, details, sit
   );
 }
 
+function useSectionClick() {
+  const navigate = useNavigate();
+
+  return (event: MouseEvent, id: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const section = document.getElementById(id);
+
+    // Navigating to the current hash makes the router jump there, cutting the smooth scroll short.
+    if (window.location.hash !== `#${id}`)
+      void navigate({ to: ".", hash: id, replace: true, resetScroll: false, hashScrollIntoView: false });
+
+    section?.focus({ preventScroll: true });
+    section?.scrollIntoView({ behavior: still ? "instant" : "smooth" });
+  };
+}
+
 function SectionNav({ headings }: { headings: Article["headings"] }) {
   const [active, setActive] = useState<string>();
+  const onSectionClick = useSectionClick();
 
   useEffect(() => {
     const elements = headings.flatMap(({ id }) => document.getElementById(id) ?? []);
@@ -93,6 +113,7 @@ function SectionNav({ headings }: { headings: Article["headings"] }) {
           <li key={id}>
             <a
               href={`#${id}`}
+              onClick={(event) => onSectionClick(event, id)}
               aria-current={active === id ? "location" : undefined}
               className="-ml-px block border-l-2 border-transparent pl-3 transition-colors hover:text-foreground aria-[current]:border-brand aria-[current]:text-foreground"
             >
@@ -107,6 +128,7 @@ function SectionNav({ headings }: { headings: Article["headings"] }) {
 
 function SectionMenu({ headings }: { headings: Article["headings"] }) {
   const ref = useRef<HTMLDetailsElement>(null);
+  const onSectionClick = useSectionClick();
 
   return (
     <details ref={ref} className="group mt-6 border-y md:hidden">
@@ -122,8 +144,10 @@ function SectionMenu({ headings }: { headings: Article["headings"] }) {
           <li key={id}>
             <a
               href={`#${id}`}
-              onClick={() => {
+              onClick={(event) => {
                 if (ref.current) ref.current.open = false;
+
+                onSectionClick(event, id);
               }}
               className="block py-2.5 transition-colors hover:text-foreground active:text-foreground"
             >
