@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { profile } from "@/content/profile";
 
-import { drawScene, height, horizon, isNight, rippleDuration, width, type Ripple } from "./scene";
+import { drawScene, height, horizon, isNight, rippleDuration, skyColor, width, type Ripple } from "./scene";
 
 const clockOptions = {
   timeZone: profile.location.timeZone,
@@ -70,14 +70,20 @@ function paintNile(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D)
     resize() {
       if (!canvas.clientWidth || !canvas.clientHeight) return;
 
-      const compact = canvas.clientWidth < 900 || canvas.clientHeight < 680;
-      const scale = Math.min(canvas.clientWidth / 208, canvas.clientHeight / (compact ? 320 : 234));
+      const spill = parseFloat(getComputedStyle(canvas).getPropertyValue("--hero-spill"));
+      const visibleHeight = canvas.clientHeight - spill;
+      const compact = canvas.clientWidth < 900 || visibleHeight < 680;
+      const scale = Math.min(canvas.clientWidth / 208, visibleHeight / (compact ? 320 : 234));
 
       canvas.width = Math.round(canvas.clientWidth / scale);
       canvas.height = Math.round(canvas.clientHeight / scale);
-      sky = Math.round(canvas.height * (compact ? 0.77 : 0.7)) - horizon;
+      sky = Math.round((visibleHeight / scale) * (compact ? 0.77 : 0.7)) - horizon;
       ripples.length = 0;
       image = context.createImageData(canvas.width, canvas.height);
+      drawn = -Infinity;
+    },
+    pause() {
+      document.body.style.backgroundColor = "";
       drawn = -Infinity;
     },
     onPointer(event: PointerEvent) {
@@ -105,6 +111,8 @@ function paintNile(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D)
       drawn = now;
       drawScene(image.data, hour, seconds, image.width, sky, ripples);
       canvas.toggleAttribute("data-night", isNight(hour));
+      // Safari 26 paints its status bar with the body's background and ignores theme-color.
+      document.body.style.backgroundColor = skyColor(hour);
       context.putImageData(image, 0, 0);
     },
   };

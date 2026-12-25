@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   return (
-    <header className="nile-hero relative isolate flex min-h-[max(34rem,100svh)] flex-col">
+    <header className="nile-hero relative isolate flex min-h-[calc(max(34rem,100svh)+var(--hero-spill))] flex-col">
       <div className="flex flex-wrap items-center justify-between gap-x-4 px-[4vw] pt-[clamp(0.5rem,2.5svh,2.5rem)] text-sm font-semibold sm:text-base">
         <NileScene />
         <nav aria-label="Main" className="flex flex-wrap gap-x-4 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4">

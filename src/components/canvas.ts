@@ -10,6 +10,7 @@ export type Frame<Props> = {
 type Painter<Props> = {
   frame: (frame: Frame<Props>) => void;
   resize?: () => void;
+  pause?: () => void;
   onPointer?: (event: PointerEvent) => void;
 };
 
@@ -32,12 +33,15 @@ export function useCanvas<Props>(
 
     if (!canvas || !context) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const { frame, resize, onPointer } = start(canvas, context);
+    const { frame, resize, pause, onPointer } = start(canvas, context);
     let pointer: Frame<Props>["pointer"];
     let handle = 0;
     let last = 0;
+    let visible = true;
 
     function draw(now: number) {
+      if (!visible) return;
+
       frame(
         still
           ? { now: 0, elapsed: Infinity, pointer, props: latestProps() }
@@ -68,8 +72,11 @@ export function useCanvas<Props>(
 
     const intersection = new IntersectionObserver((entries) => {
       cancelAnimationFrame(handle);
+      visible = entries.at(-1)?.isIntersecting ?? false;
 
-      if (entries.at(-1)?.isIntersecting && !still) handle = requestAnimationFrame(loop);
+      if (!visible) pause?.();
+      else if (still) redrawStill();
+      else handle = requestAnimationFrame(loop);
     });
 
     const resizer = new ResizeObserver(() => {
@@ -88,6 +95,7 @@ export function useCanvas<Props>(
       intersection.disconnect();
       resizer.disconnect();
       cancelAnimationFrame(handle);
+      pause?.();
       canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);

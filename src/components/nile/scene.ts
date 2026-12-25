@@ -35,6 +35,17 @@ export const isNight = (hour: number) => hour < 5.25 || hour >= 18.8;
 
 const { round, sin, cos, abs, floor } = Math;
 
+const sunAngle = (hour: number) => ((hour - 6) * Math.PI) / 12;
+
+function colorsAt(hour: number) {
+  const elevation = sin(sunAngle(hour));
+  const palette = elevation < 0 ? night : day;
+
+  return sunset.map((color, i) => mix(color, palette[i], Math.min(1, abs(elevation) * 2.4)));
+}
+
+export const skyColor = (hour: number) => `#${colorsAt(hour)[0].toString(16).padStart(6, "0")}`;
+
 export function drawScene(
   pixels: Uint8ClampedArray,
   hour: number,
@@ -49,16 +60,11 @@ export function drawScene(
   let seed = 17;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const xAt = (fraction: number) => round(w * fraction);
-  const angle = ((hour - 6) * Math.PI) / 12;
+  const angle = sunAngle(hour);
   const elevation = sin(angle);
   const dark = elevation < 0;
 
-  const intensity = Math.min(1, abs(elevation) * 2.4);
-  const palette = dark ? night : day;
-
-  const [top, middle, low, light, cloud, sand, rose, hills, town, bank, ink, river, glow, red] = sunset.map(
-    (color, i) => mix(color, palette[i], intensity),
-  );
+  const [top, middle, low, light, cloud, sand, rose, hills, town, bank, ink, river, glow, red] = colorsAt(hour);
 
   const sunX = xAt(0.5 - cos(angle) * (dark ? -0.135 : 0.135));
   const sunY = 118 - round(abs(elevation) * 11);
