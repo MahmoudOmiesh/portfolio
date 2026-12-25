@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileTextIcon } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRightIcon, FileTextIcon } from "lucide-react";
 
 import { ExternalLink } from "@/components/external-link";
 import { NileScene } from "@/components/nile/nile-scene";
@@ -9,6 +9,7 @@ import { Tile } from "@/components/work/tile";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { jobs } from "@/content/work";
+import { monorepo } from "@/content/writing";
 import { pageHead } from "@/seo";
 
 export const Route = createFileRoute("/")({
@@ -24,6 +25,7 @@ function Hero() {
         <nav aria-label="Main" className="flex flex-wrap gap-x-4 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4">
           <a href="#work">Work</a>
           <a href="#projects">Projects</a>
+          <a href="#writing">Writing</a>
         </nav>
       </div>
       <div className="mx-auto my-auto px-4 pt-3 text-center">
@@ -98,6 +100,31 @@ function Home() {
               </Row>
             ))}
           </ul>
+        </section>
+        <section aria-labelledby="writing" className="mt-20 sm:mt-24">
+          <SectionTitle id="writing">
+            <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
+              <path fill="#8fc7a6" d="M3 1h12v14H3z" />
+              <path
+                fillRule="evenodd"
+                d="M3 0h12v1h1v14h-1v1H3v-1H2V1h1zm1 2v12h10V2zm2 2h6v2H6zm0 3h6v2H6zm0 3h4v2H6z"
+              />
+            </svg>
+            Writing
+          </SectionTitle>
+          <Link
+            to={monorepo.path}
+            className="group grid gap-2 rounded-sm focus-visible:outline-offset-6 md:grid-cols-3 md:gap-8"
+          >
+            <p className="text-sm text-muted-foreground md:pt-1.5">{monorepo.date}</p>
+            <div className="md:col-span-2">
+              <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight text-balance transition-colors group-hover:text-brand group-focus-visible:text-brand sm:text-2xl">
+                {monorepo.title}
+                <ArrowRightIcon aria-hidden className="size-5 shrink-0" />
+              </h3>
+              <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{monorepo.description}</p>
+            </div>
+          </Link>
         </section>
       </div>
     </>

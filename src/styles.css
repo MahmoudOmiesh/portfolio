@@ -271,3 +271,31 @@
     transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
   }
 }
+
+[data-slot="code-block-code"] {
+  & .keyword,
+  & .operator {
+    color: light-dark(#a62646, #ff98ab);
+  }
+
+  & .class-name,
+  & .type-name,
+  & .builtin {
+    color: light-dark(#7147ac, #cfacff);
+  }
+
+  & .property,
+  & .function {
+    color: light-dark(#005d82, #8cd5ff);
+  }
+
+  & .string,
+  & .string-property {
+    color: light-dark(#126747, #88ddb8);
+  }
+
+  & .punctuation,
+  & .comment {
+    color: var(--muted-foreground);
+  }
+}

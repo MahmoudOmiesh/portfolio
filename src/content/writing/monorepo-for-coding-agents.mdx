@@ -1,0 +1,86 @@
+import { CodeSnippet } from "../../components/writing/code-snippet";
+
+If I ask a coding agent to add a feature today and another agent to add a similar one three months from now, I want the code to look like it was written by the same person.
+
+One way we do that at FirstImpact is by giving agents fewer choices about where code can go.
+
+## Where does the database query go?
+
+We have 21 email templates. When I ask an agent to add the 22nd, I want to describe who gets the email, when to send it and what it should say.
+
+Take the email you get when someone invites you to join their team. It says something like "Maya invited you to join Acme."
+
+The API knows Maya's user ID. It could pass that ID to the `email` package and let it look up her name. Or the API could look up her name and pass it in.
+
+You'd get the same email either way. What I want to avoid is ending up with ten templates that do their own database queries and eleven that get everything they need from the caller.
+
+Once you have both patterns in the repo, even an agent that follows the existing code perfectly can give you either implementation.
+
+## The table in our Oxlint plugin
+
+We pass the name in. I like being able to see what data we fetch for an invitation without having to read the email template.
+
+We enforce that decision with the same table we use for all 25 packages in our TypeScript monorepo. Each package belongs to one of seven tiers. The `imports` field lists the other tiers it can pull code from.
+
+I've shortened the package lists here. The two rows to look at are `integrations`, which includes `email`, and `backend`, where the API lives.
+
+```ts boundaries.ts
+const TIERS = {
+  foundation: {
+    packages: ["env", "schemas", "lib"],
+    imports: [],
+  },
+  transport: {
+    packages: ["transport"],
+    imports: ["foundation"],
+  },
+  integrations: {
+    packages: ["email", "twilio", "storage"],
+    imports: ["foundation", "transport"],
+  },
+  data: {
+    packages: ["db"],
+    imports: ["foundation", "transport", "integrations"],
+  },
+  services: {
+    packages: ["auth", "ai", "documents"],
+    imports: ["foundation", "transport", "integrations", "data"],
+  },
+  backend: {
+    packages: ["api"],
+    imports: ["foundation", "transport", "integrations", "data", "services"],
+  },
+  ui: { packages: ["ui"], imports: [] },
+};
+```
+
+The API can import both `db` and `email`. The `email` package can only import from `foundation` and `transport`, so `db` is off limits.
+
+If an agent imports `db` to look up Maya's name in the template, it gets this suggestion when it runs Oxlint.
+
+```text fim/layer-boundaries
+Move the code that needs `@firstimpact-med/db` into a package allowed to import it, or pass the value in as an argument.
+```
+
+In our case, the value is Maya's name. Here's a shortened version of how the API puts together the arguments for `sendOrganizationInviteEmail`.
+
+```ts organizations.ts
+const inviter = await DB.user.get(actor.userId);
+
+const invite = {
+  email: invitation.email,
+  inviterName: inviter?.name,
+  organizationName,
+  accessUrl,
+};
+```
+
+The part I like is that this gets easier for the next agent. Every time we merge a new email template, there's one more example of how to do it and still only one pattern to follow.
+
+## The first Slack notification
+
+Now say we want to post a message in Slack whenever someone invites a teammate. We don't have a Slack integration today, so there's no previous implementation for the agent to follow.
+
+A test compares the table with the directories under `packages/`. Every package has to appear exactly once. If an agent adds a `slack` package and leaves it out of the table, the test fails.
+
+Once `slack` is in `integrations`, it can't import `db` either. So our first Slack notification gets Maya's name the same way our 22nd email does. The caller passes it in.

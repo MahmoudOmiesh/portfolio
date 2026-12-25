@@ -12,7 +12,22 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   define: { __BUILD_YEAR__: new Date().getFullYear() },
   plugins: [
-    { enforce: "pre", ...mdx({ remarkPlugins: [remarkHeadings] }) },
+    {
+      enforce: "pre",
+      ...mdx({
+        remarkPlugins: [remarkHeadings],
+        remarkRehypeOptions: {
+          handlers: {
+            code: (_, { value, lang, meta }) => ({
+              type: "element",
+              tagName: "CodeSnippet",
+              properties: { source: value, language: lang ?? "text", filename: meta },
+              children: [],
+            }),
+          },
+        },
+      }),
+    },
     tailwindcss(),
     tanstackStart({
       prerender: {
