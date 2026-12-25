@@ -133,10 +133,7 @@ function Home() {
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2
-      id={id}
-      className="mb-7 flex items-center gap-3 border-b border-dashed border-foreground/25 pb-4 text-4xl font-bold tracking-[-0.045em] sm:text-[2.625rem]"
-    >
+    <h2 id={id} className="mb-8 flex items-center gap-3 text-4xl font-bold tracking-[-0.045em] sm:text-[2.625rem]">
       {children}
     </h2>
   );

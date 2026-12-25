@@ -42,7 +42,7 @@ export function Article({
         {title}
       </h1>
 
-      <div className="mt-8 grid gap-6 border-t border-dashed border-foreground/25 pt-8 md:mt-12 md:grid-cols-3 md:gap-8 md:pt-12">
+      <div className="mt-8 grid gap-6 md:mt-16 md:grid-cols-3 md:gap-8">
         <aside className="text-sm text-muted-foreground md:sticky md:top-8 md:self-start">
           {details}
           <SectionNav headings={headings} />
