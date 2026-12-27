@@ -9,7 +9,7 @@ import { Tile } from "@/components/work/tile";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { jobs } from "@/content/work";
-import { monorepo } from "@/content/writing";
+import { monorepo, nile } from "@/content/writing";
 import { pageHead } from "@/seo";
 
 export const Route = createFileRoute("/")({
@@ -115,19 +115,24 @@ function Home() {
             </svg>
             Writing
           </SectionTitle>
-          <Link
-            to={monorepo.path}
-            className="group grid gap-2 rounded-sm focus-visible:outline-offset-6 md:grid-cols-3 md:gap-8"
-          >
-            <p className="text-sm text-muted-foreground md:pt-1.5">{monorepo.date}</p>
-            <div className="md:col-span-2">
-              <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight text-balance transition-colors group-hover:text-brand group-focus-visible:text-brand sm:text-2xl">
-                {monorepo.title}
-                <ArrowRightIcon aria-hidden className="size-5 shrink-0" />
-              </h3>
-              <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{monorepo.description}</p>
-            </div>
-          </Link>
+          <div className="grid gap-9">
+            {[nile, monorepo].map((post) => (
+              <Link
+                key={post.path}
+                to={post.path}
+                className="group grid gap-2 rounded-sm focus-visible:outline-offset-6 md:grid-cols-3 md:gap-8"
+              >
+                <p className="text-sm text-muted-foreground md:pt-1.5">{post.date}</p>
+                <div className="md:col-span-2">
+                  <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight text-balance transition-colors group-hover:text-brand group-focus-visible:text-brand sm:text-2xl">
+                    {post.title}
+                    <ArrowRightIcon aria-hidden className="size-5 shrink-0" />
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{post.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       </div>
     </>

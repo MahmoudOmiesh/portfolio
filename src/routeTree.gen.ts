@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
+import { Route as WritingDrawingTheNileRouteImport } from './routes/writing/drawing-the-nile'
 import { Route as WritingMonorepoForCodingAgentsRouteImport } from './routes/writing/monorepo-for-coding-agents'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WritingDrawingTheNileRoute = WritingDrawingTheNileRouteImport.update({
+  id: '/writing/drawing-the-nile',
+  path: '/writing/drawing-the-nile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingMonorepoForCodingAgentsRoute =
   WritingMonorepoForCodingAgentsRouteImport.update({
     id: '/writing/monorepo-for-coding-agents',
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
 export interface FileRoutesById {
@@ -53,6 +61,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
 export interface FileRouteTypes {
@@ -61,18 +70,21 @@ export interface FileRouteTypes {
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   id:
     | '__root__'
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   fileRoutesById: FileRoutesById
 }
@@ -80,6 +92,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  WritingDrawingTheNileRoute: typeof WritingDrawingTheNileRoute
   WritingMonorepoForCodingAgentsRoute: typeof WritingMonorepoForCodingAgentsRoute
 }
 
@@ -106,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writing/drawing-the-nile': {
+      id: '/writing/drawing-the-nile'
+      path: '/writing/drawing-the-nile'
+      fullPath: '/writing/drawing-the-nile'
+      preLoaderRoute: typeof WritingDrawingTheNileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/monorepo-for-coding-agents': {
       id: '/writing/monorepo-for-coding-agents'
       path: '/writing/monorepo-for-coding-agents'
@@ -120,6 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  WritingDrawingTheNileRoute: WritingDrawingTheNileRoute,
   WritingMonorepoForCodingAgentsRoute: WritingMonorepoForCodingAgentsRoute,
 }
 export const routeTree = rootRouteImport

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { profile } from "@/content/profile";
 
+import { clockTime } from "./clock";
 import { drawScene, height, horizon, isNight, rippleDuration, width, type Ripple } from "./scene";
 
 const clockOptions = {
@@ -42,13 +43,6 @@ function subscribeToMinute(update: () => void) {
   schedule();
 
   return () => clearTimeout(timer);
-}
-
-function clockTime(hour: number) {
-  const hours = Math.floor(hour) % 24;
-  const minutes = Math.round((hour % 1) * 60);
-
-  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "am" : "pm"}`;
 }
 
 // Runs as source text in the prerendered page, so readHour and isNight can't reference anything outside themselves.

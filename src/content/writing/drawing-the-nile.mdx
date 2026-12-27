@@ -1,0 +1,62 @@
+import { FlickerFrames, RiverDemo } from "../../components/writing/river-demo";
+import { PaintRows, SceneLayers } from "../../components/writing/river-steps";
+
+If you look at the Nile on my homepage at night, you'll see the lights from the buildings flickering in the water. Look up at the buildings and the lights are perfectly still.
+
+Here's how I draw that, starting with one window.
+
+## Step 1. Draw the skyline
+
+I draw the sky first, then the pyramids, then two rows of buildings along the bank. The whole picture is only 320 pixels wide, so I don't have much room for detail.
+
+A building is a dark rectangle. To turn a light on, I color one pixel yellow.
+
+<SceneLayers />
+
+## Step 2. Reflect one window
+
+Here's a closer look at the window I marked on the right. I've hidden all but one streak of light on the water.
+
+I take the yellow from the window and mix in some of the purple from the river. Then I draw a line in that color. The first pixel goes directly below the window and the next five go to its right.
+
+<RiverDemo example="sample" />
+
+## Step 3. Fill the river
+
+So how do I decide which windows get a reflection? I work backwards from the water.
+
+I pick 32 spots at random along the first row of water. At each spot I look straight up at the edge of the bank, take the color I find there and draw a short line. I give each line a random length between one and eleven pixels. Some overlap. In the gaps you can still see the water.
+
+For every five rows I move **down** the water, I look two pixels farther **up** the picture. That stretches the reflections out a bit. By row 19, I'm looking seven pixels above the bank. That's where our window is.
+
+<PaintRows />
+
+The rooftops are the last part of the buildings I reach, so their reflections end up farthest from the bank. That's how the city turns upside down.
+
+## Step 4. Make the lights flicker
+
+Here are two frames a quarter of a second apart. I've brought the window and its reflection closer together so you can count the pixels.
+
+<FlickerFrames />
+
+The white square shows which pixel I'm reading. In the second frame it's moved one pixel to the left, onto the wall. That gives me a much darker color to mix into the water. All six pixels go dark together.
+
+I move the start of each line up to two pixels left and right. Every time I draw it, I look up its color again.
+
+<RiverDemo example="drift" />
+
+If I picked 32 new spots every time I drew a row, the lights would jump all over the river.
+
+So I give the random number generator the same starting number each time. I get the same 32 spots back for each row, and all I have to do is move them a little. Some are on their way left while others are already coming back.
+
+The moon gets a little extra help. I draw three more streaks on each row under it. That's the bright path down the middle of the river.
+
+## Step 5. Add the boat
+
+I draw the palm trees on either side, then put the boat on the water. By now I've already finished the river. There's no way for any of those lines to have picked up the color of the sail.
+
+So I give the boat its own reflection. I draw ten short lines under the hull, three light and seven dark. When the boat bobs up a pixel, I move those lines up a pixel too.
+
+<RiverDemo example="boat" />
+
+Move the slider past sunset and watch the windows light up. Their reflections turn yellow too. I only had to turn the lights on in one place.

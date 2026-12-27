@@ -18,6 +18,7 @@ export const ease = (elapsed: number, duration: number) => 1 - Math.exp(-elapsed
 export function useCanvas<Props>(
   setup: (canvas: HTMLCanvasElement, context: CanvasRenderingContext2D) => Painter<Props>,
   props: Props,
+  threshold = 0,
 ) {
   const ref = useRef<HTMLCanvasElement>(null);
   const redraw = useRef<() => void>(undefined);
@@ -31,7 +32,8 @@ export function useCanvas<Props>(
     const context = canvas?.getContext("2d");
 
     if (!canvas || !context) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
     const { frame, resize, onPointer } = start(canvas, context);
     let pointer: Frame<Props>["pointer"];
     let handle = 0;
@@ -39,7 +41,7 @@ export function useCanvas<Props>(
 
     function draw(now: number) {
       frame(
-        still
+        motion.matches
           ? { now: 0, elapsed: Infinity, pointer, props: latestProps() }
           : { now, elapsed: Math.min(64, now - last), pointer, props: latestProps() },
       );
@@ -52,11 +54,11 @@ export function useCanvas<Props>(
     }
 
     function redrawStill() {
-      if (still) draw(performance.now());
+      if (motion.matches) draw(performance.now());
     }
 
     function move(event: PointerEvent) {
-      if (!still) onPointer?.(event);
+      if (!motion.matches) onPointer?.(event);
       pointer = { x: event.offsetX, y: event.offsetY };
       redrawStill();
     }
@@ -66,18 +68,32 @@ export function useCanvas<Props>(
       redrawStill();
     }
 
-    const intersection = new IntersectionObserver((entries) => {
+    function updateMotion() {
       cancelAnimationFrame(handle);
 
-      if (entries.at(-1)?.isIntersecting && !still) handle = requestAnimationFrame(loop);
-    });
+      if (motion.matches) redrawStill();
+      else if (visible) handle = requestAnimationFrame(loop);
+    }
+
+    const intersection = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        visible = !!entry?.isIntersecting && entry.intersectionRatio >= threshold;
+        updateMotion();
+      },
+      { threshold },
+    );
 
     const resizer = new ResizeObserver(() => {
       resize?.();
       draw(performance.now());
     });
 
-    redraw.current = redrawStill;
+    redraw.current = () => {
+      if (!visible || motion.matches) draw(performance.now());
+    };
+
+    motion.addEventListener("change", updateMotion);
     intersection.observe(canvas);
     resizer.observe(canvas);
     canvas.addEventListener("pointerdown", move);
@@ -85,6 +101,7 @@ export function useCanvas<Props>(
     canvas.addEventListener("pointerleave", leave);
 
     return () => {
+      motion.removeEventListener("change", updateMotion);
       intersection.disconnect();
       resizer.disconnect();
       cancelAnimationFrame(handle);
@@ -93,7 +110,7 @@ export function useCanvas<Props>(
       canvas.removeEventListener("pointerleave", leave);
       redraw.current = undefined;
     };
-  }, []);
+  }, [threshold]);
 
   return ref;
 }

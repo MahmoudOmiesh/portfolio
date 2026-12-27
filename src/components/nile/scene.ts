@@ -35,6 +35,18 @@ export const isNight = (hour: number) => hour < 5.25 || hour >= 18.8;
 
 const { round, sin, cos, abs, floor } = Math;
 
+const pyramidBase = 132;
+const pyramidHeight = 28;
+export const pyramidTop = pyramidBase - pyramidHeight;
+
+export const reflectionRow = (depth: number) => horizon - 1 - round(depth * 26);
+
+type SceneOptions = {
+  stopAfter?: "sky" | "pyramids" | "buildings" | "city" | "river";
+  reflectionRows?: number;
+  onlyStreak?: { y: number; index: number };
+};
+
 export function drawScene(
   pixels: Uint8ClampedArray,
   hour: number,
@@ -42,6 +54,7 @@ export function drawScene(
   w = width,
   sky = 0,
   ripples: readonly Ripple[] = [],
+  { stopAfter, reflectionRows, onlyStreak }: SceneOptions = {},
 ) {
   const bottom = pixels.length / (4 * w) - sky;
   const riverHeight = bottom - horizon;
@@ -163,9 +176,17 @@ export function drawScene(
     rect(x, y, 1, horizon - y, sand);
   }
 
+  const waterColor = (depth: number) => mix(low, river, Math.sqrt(depth));
+
+  if (stopAfter === "sky" || stopAfter === "pyramids") {
+    for (let y = horizon; y < bottom; y++) line(0, y, w, waterColor((y - horizon) / riverHeight));
+
+    if (stopAfter === "sky") return;
+  }
+
   function pyramid(x: number, size: number) {
     for (let h = 0; h < size; h++) {
-      const y = 132 - size + h;
+      const y = pyramidBase - size + h;
       const edge = round(h * 1.15);
       const spine = round(h * 0.37);
       line(x - edge, y, edge + spine + 1, hills);
@@ -174,8 +195,10 @@ export function drawScene(
   }
 
   pyramid(xAt(0.32), 17);
-  pyramid(xAt(0.235), 28);
+  pyramid(xAt(0.235), pyramidHeight);
   pyramid(xAt(0.15), 21);
+
+  if (stopAfter === "pyramids") return;
 
   function mosque(x: number, y: number, color: number) {
     rect(x - 7, y, 15, horizon - y, color);
@@ -204,32 +227,57 @@ export function drawScene(
       rect(x + 1, y - 1, size - 3, 2, color);
 
       for (let dx = 1; dx < size - 1; dx += 2)
-        for (let dy = y + 2; dy < horizon - 1; dy += 3) if (random() < 0.26) line(x + dx, dy, 1, dark ? glow : sand);
+        for (let dy = y + 2; dy < horizon - 1; dy += 3)
+          if (random() < 0.26 && stopAfter !== "buildings") line(x + dx, dy, 1, dark ? glow : sand);
       x += size;
     }
   }
 
   rect(0, horizon - 2, w, 2, town);
 
+  let selected: { x: number; length: number } | undefined;
+
   for (let y = horizon; y < bottom; y++) {
     const depth = (y - horizon) / riverHeight;
-    const surface = mix(low, river, Math.sqrt(depth));
+    const surface = waterColor(depth);
     line(0, y, w, surface);
+
+    if (
+      stopAfter === "buildings" ||
+      stopAfter === "city" ||
+      (reflectionRows !== undefined && y - horizon >= reflectionRows)
+    )
+      continue;
+
+    const sourceRow = sky + reflectionRow(depth);
 
     for (let i = 0; i < w / 10; i++) {
       const x = floor(random() * w + sin(seconds * 1.6 + y * 7 + i) * 2);
-      const from = (w * (sky + horizon - 1 - round(depth * 26)) + Math.min(w - 1, Math.max(0, x))) * 4;
+      const length = round(1 + random() * 10);
+      const strength = 0.2 + random() * 0.55;
+
+      if (onlyStreak) {
+        if (y !== onlyStreak.y || i !== onlyStreak.index) continue;
+        selected = { x, length };
+      }
+
+      const from = (w * sourceRow + Math.min(w - 1, Math.max(0, x))) * 4;
       const reflection = (pixels[from] << 16) | (pixels[from + 1] << 8) | pixels[from + 2];
-      line(x, y, round(1 + random() * 10), mix(surface, reflection, 0.2 + random() * 0.55));
+      line(x, y, length, mix(surface, reflection, strength));
     }
 
     const spread = round(5 + random() * 11);
 
     for (let i = 0; i < 3; i++) {
       const dx = round((random() - 0.5) * spread * 2 + sin(y * 53 + i + seconds * 2) * 4);
-      line(sunX + dx, y, round(random() * spread), mix(surface, glow, 0.2 + 0.8 * random()));
+      const length = round(random() * spread);
+      const color = mix(surface, glow, 0.2 + 0.8 * random());
+
+      if (!onlyStreak) line(sunX + dx, y, length, color);
     }
   }
+
+  if (stopAfter) return selected;
 
   for (const ripple of ripples) {
     const age = (seconds - ripple.start) / rippleDuration;
