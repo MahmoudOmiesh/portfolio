@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 
+import { observeMotion } from "@/components/observe-motion";
+
 export type Frame<Props> = {
   now: number;
   elapsed: number;
@@ -32,7 +34,7 @@ export function useCanvas<Props>(
     const context = canvas?.getContext("2d");
 
     if (!canvas || !context) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const { motion, disconnect } = observeMotion(canvas, threshold, updateMotion);
     let visible = false;
     const { frame, resize, onPointer } = start(canvas, context);
     let pointer: Frame<Props>["pointer"];
@@ -68,21 +70,13 @@ export function useCanvas<Props>(
       redrawStill();
     }
 
-    function updateMotion() {
+    function updateMotion(inView: boolean) {
+      visible = inView;
       cancelAnimationFrame(handle);
 
       if (motion.matches) redrawStill();
       else if (visible) handle = requestAnimationFrame(loop);
     }
-
-    const intersection = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.at(-1);
-        visible = !!entry?.isIntersecting && entry.intersectionRatio >= threshold;
-        updateMotion();
-      },
-      { threshold },
-    );
 
     const resizer = new ResizeObserver(() => {
       resize?.();
@@ -93,16 +87,13 @@ export function useCanvas<Props>(
       if (!visible || motion.matches) draw(performance.now());
     };
 
-    motion.addEventListener("change", updateMotion);
-    intersection.observe(canvas);
     resizer.observe(canvas);
     canvas.addEventListener("pointerdown", move);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerleave", leave);
 
     return () => {
-      motion.removeEventListener("change", updateMotion);
-      intersection.disconnect();
+      disconnect();
       resizer.disconnect();
       cancelAnimationFrame(handle);
       canvas.removeEventListener("pointerdown", move);

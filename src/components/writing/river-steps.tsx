@@ -1,9 +1,8 @@
-import { PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react";
 import { useState } from "react";
 
 import { useCanvas, type Frame } from "@/components/canvas";
 import { drawScene, horizon, pyramidTop, reflectionRow } from "@/components/nile/scene";
-import { Button } from "@/components/ui/button";
+import { PlayButton, StepButtons } from "@/components/figure-controls";
 
 import { WindowGuide, height, hour, onlyStreak, rows, still, width } from "./river-example";
 
@@ -146,35 +145,8 @@ export function SceneLayers() {
         {stage === last && <WindowGuide top={top} label="One window" />}
       </div>
       <div className="mt-3 flex items-center gap-2 sm:gap-3">
-        <Button
-          variant="secondary"
-          size="icon-lg"
-          className="size-11 cursor-pointer rounded-full motion-reduce:hidden"
-          aria-label={finished ? "Replay skyline" : playing ? "Pause skyline" : "Play skyline"}
-          onClick={toggle}
-        >
-          {finished ? (
-            <RotateCcwIcon aria-hidden />
-          ) : playing ? (
-            <PauseIcon aria-hidden className="fill-current" />
-          ) : (
-            <PlayIcon aria-hidden className="ml-0.5 fill-current" />
-          )}
-        </Button>
-        <div className="grid flex-1 grid-cols-4 gap-1 sm:gap-2">
-          {layers.map((layer, index) => (
-            <Button
-              key={layer.name}
-              variant="ghost"
-              aria-pressed={stage === index}
-              onClick={() => jump(index)}
-              className="relative h-11 cursor-pointer px-0 pt-1 text-xs text-muted-foreground aria-pressed:font-bold aria-pressed:text-foreground sm:text-sm"
-            >
-              <span className="absolute inset-x-0 top-0 h-[3px] rounded-full bg-border group-aria-pressed/button:bg-brand" />
-              {layer.name}
-            </Button>
-          ))}
-        </div>
+        <PlayButton label="skyline" playing={playing} finished={finished} onClick={toggle} />
+        <StepButtons steps={layers} current={stage} onSelect={jump} />
       </div>
       <figcaption className="mt-2 min-h-[3.25em] text-sm leading-relaxed text-pretty text-muted-foreground">
         {layers[stage].detail}
