@@ -1,0 +1,34 @@
+import { FigdriverSteps, FigmaViews } from "../../components/work/figdriver/overview";
+import { FigdriverDemo } from "../../components/work/figdriver/playback";
+import { PriceEdit } from "../../components/work/figdriver/price-edit";
+
+I built figdriver so a coding agent can read, edit and check a Figma file from the command line. It can also turn a live web page into editable Figma components.
+
+You can [get figdriver on npm](https://www.npmjs.com/package/figdriver) or [read the source on GitHub](https://github.com/MahmoudOmiesh/figdriver).
+
+## From the browser to Figma
+
+I made up a sailing company in Luxor called Little Felucca. Here's how I took its booking page into Figma and changed the price of one trip.
+
+<FigdriverDemo>
+
+<FigdriverSteps />
+
+This is the Figma file before the edits. Zoom in on the sunset card or its properties.
+
+<FigmaViews />
+
+## Changing one price
+
+You can give the agent a request like this.
+
+<blockquote className="mt-5 border-l-3 border-brand pl-4 font-medium text-pretty">
+  Use figdriver to change the price of the sunset sail from $24 to $28 in Little Felucca’s Figma file. Check that
+  nothing else changed.
+</blockquote>
+
+<PriceEdit />
+
+</FigdriverDemo>
+
+**Stack.** TypeScript, Node.js, the Figma Plugin API and the Chrome DevTools Protocol. I use Bun for development.

@@ -1,0 +1,170 @@
+@layer components {
+  .felucca {
+    --component: #6732ad;
+    background: #f1edf8;
+    color: #2a1846;
+  }
+
+  .felucca-page,
+  .felucca-card,
+  .felucca-button {
+    font-family: "Figtree Variable", sans-serif;
+  }
+
+  .felucca-heading {
+    font-family: "Gabarito Variable", sans-serif;
+    font-weight: 600;
+  }
+
+  .felucca-card {
+    background: white;
+    padding: 1cqw;
+    border-radius: 5cqw;
+    white-space: nowrap;
+    box-shadow:
+      0 0.25cqw 0.5cqw #2a184614,
+      0 2.5cqw 7.5cqw #2a184614;
+  }
+
+  .felucca-body {
+    padding: 5.5cqw 5cqw 5cqw;
+  }
+
+  .felucca-button {
+    position: relative;
+    isolation: isolate;
+    border-radius: 99px;
+    background: #ffd45e;
+    color: #2a1846;
+    font-size: 4.5cqw;
+    font-weight: 600;
+    line-height: 1;
+    padding: 3.75cqw 6cqw;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: #ff9076;
+      opacity: 0;
+      transition: opacity 150ms var(--ease-out-strong);
+    }
+  }
+
+  .felucca-selected {
+    outline: 1.5px solid var(--component);
+    outline-offset: 1.6cqw;
+  }
+
+  @container command (width < 29rem) {
+    .felucca-card {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      align-items: center;
+      border-radius: 3cqw;
+    }
+
+    .felucca-body {
+      padding: 2cqw 1.5cqw 2cqw 3cqw;
+    }
+
+    .felucca-button {
+      font-size: 3.8cqw;
+      padding: 2.5cqw 3cqw;
+    }
+  }
+
+  .felucca-note {
+    opacity: 0;
+    font-size: clamp(0.75rem, 3.5cqw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.3;
+
+    .felucca-button {
+      font-size: 3cqw;
+      padding: 2.2cqw 3.4cqw;
+    }
+  }
+
+  [data-step="Cards"] [data-note="Cards"],
+  [data-step="Edit"] [data-note="Edit"],
+  [data-step="Check"] [data-note="Check"] {
+    opacity: 1;
+    transform: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-delay: 265ms;
+    }
+  }
+
+  [data-trip="morning"] {
+    --offset: -31cqw;
+  }
+  [data-trip="sunset"] {
+    --offset: 0cqw;
+  }
+  [data-trip="moonlight"] {
+    --offset: 31cqw;
+  }
+
+  .felucca[data-step] {
+    [data-trip] {
+      transform: translate(var(--offset), 37cqw) scale(0.64);
+    }
+    &:not([data-step="Page"]) .felucca-page {
+      opacity: 0;
+    }
+    &[data-step="Cards"] [data-trip] {
+      transform: translate(var(--offset), -1cqw) scale(0.64);
+    }
+    &:is([data-step="Edit"], [data-step="Check"]) [data-trip]:not([data-trip="sunset"]) {
+      transform: translate(calc(var(--offset)*1.5), 10cqw) scale(0.8);
+      opacity: 0.4;
+    }
+    &[data-step="Edit"] [data-trip="sunset"] {
+      transform: translate(0, 2.5cqw) scale(1.17);
+    }
+    &[data-step="Check"] [data-trip="sunset"] {
+      transform: translate(-19cqw, 0);
+    }
+    &[data-step="Check"] [data-trip]:not([data-trip="sunset"]) {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .felucca[data-step] {
+      [data-trip],
+      .felucca-page,
+      .felucca-note {
+        transition-property: transform, opacity;
+        transition-duration: 480ms, 190ms;
+        transition-timing-function: cubic-bezier(0.65, 0, 0.2, 1), var(--ease-out-strong);
+      }
+      .felucca-page {
+        transition-duration: 480ms, 280ms;
+        transition-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+      }
+
+      &:not([data-step="Page"]) .felucca-page {
+        transform: translateY(-38cqw);
+      }
+
+      .felucca-note {
+        transition-duration: 200ms, 150ms;
+        transition-timing-function: var(--ease-out-strong);
+      }
+    }
+
+    .felucca-note {
+      transform: translateY(1.5cqw);
+    }
+  }
+}
+
+[data-figdriver]:has(:focus-visible) :is(.felucca *, .figma-zoom),
+[data-figdriver]:has(:focus-visible) .felucca-button::after {
+  transition: none;
+}
