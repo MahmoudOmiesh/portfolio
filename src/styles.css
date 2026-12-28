@@ -231,6 +231,7 @@
 .time-dial {
   background: repeating-linear-gradient(to right, var(--muted-foreground) 0 3px, transparent 3px 7px) center / 100% 3px
     no-repeat;
+  forced-color-adjust: none;
 }
 
 @utility pixel-sun {
