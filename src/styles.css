@@ -135,7 +135,8 @@
 .nile-hero {
   --hero-ink: #150e26;
   --hero-paper: #fff7df;
-  background: #ffdbbc;
+  /* The scene's daytime sky, so little changes when the canvas draws over it. */
+  background: linear-gradient(#aadbf9, #ffefd5 46%, #ffc79b 73%);
   color: var(--hero-ink);
   margin-inline: calc(-1 * env(safe-area-inset-left)) calc(-1 * env(safe-area-inset-right));
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
