@@ -129,6 +129,9 @@ export function SceneLayers() {
       setFinished(false);
     }
 
+    // The animation only runs while the picture is mostly in view.
+    if (!playing) ref.current?.scrollIntoView({ block: "nearest" });
+
     setPlaying(!playing);
   }
 
