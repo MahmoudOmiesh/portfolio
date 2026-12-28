@@ -77,6 +77,17 @@ function Layout({ children }: { children: React.ReactNode }) {
     [router],
   );
 
+  useEffect(() => {
+    // After a deploy, an open tab asks for stylesheets that are gone. Ignoring that lets the script import fail too, and the router reloads the page for a missing script.
+    function ignoreMissingStyles(event: VitePreloadErrorEvent) {
+      if (event.payload.message.startsWith("Unable to preload CSS")) event.preventDefault();
+    }
+
+    window.addEventListener("vite:preloadError", ignoreMissingStyles);
+
+    return () => window.removeEventListener("vite:preloadError", ignoreMissingStyles);
+  }, []);
+
   return (
     <div className="flex min-h-svh flex-col">
       <main ref={main} tabIndex={-1} className="flex-1 outline-none">
