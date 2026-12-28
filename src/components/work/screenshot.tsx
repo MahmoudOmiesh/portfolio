@@ -27,9 +27,7 @@ export function Screenshot({
   function zoom(x: number, y: number) {
     const fitted = image.current?.getBoundingClientRect().width ?? 0;
 
-    flushSync(() =>
-      setZoomed(zoomed ? undefined : Math.min(width, Math.max(width / window.devicePixelRatio, fitted * 2))),
-    );
+    flushSync(() => setZoomed(zoomed ? undefined : Math.max(width / window.devicePixelRatio, fitted * 2)));
 
     const view = scroller.current;
 
@@ -91,7 +89,7 @@ export function Screenshot({
               }}
               className={cn(
                 "pointer-events-auto image-outline m-auto rounded-lg",
-                zoomed ? "max-w-none cursor-zoom-out" : "size-auto max-h-full cursor-zoom-in object-contain",
+                zoomed ? "max-w-none shrink-0 cursor-zoom-out" : "size-auto max-h-full cursor-zoom-in object-contain",
               )}
             />
           </section>
