@@ -90,7 +90,7 @@ export function PriceEdit() {
           </code>
         </output>
       </div>
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <PlayButton label="the price edit" playing={playing} finished={finished} onClick={toggle} allowReducedMotion />
         <input
           className="time-dial"

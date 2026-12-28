@@ -210,7 +210,7 @@ export function PaintRows() {
         ))}
         <WindowGuide top={top} reflected={target >= onlyStreak.y} />
       </div>
-      <label className="mt-2 flex items-center gap-3 text-sm font-medium text-foreground">
+      <label className="mt-2 flex flex-wrap items-center gap-3 text-sm font-medium text-foreground">
         Rows painted
         <input
           type="range"

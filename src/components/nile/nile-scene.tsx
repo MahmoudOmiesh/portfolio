@@ -157,7 +157,7 @@ export function NileScene() {
             aria-label={timeLabel}
             aria-valuetext={label}
             onChange={(event) => setPreview(event.currentTarget.valueAsNumber)}
-            className="time-dial px-1.5 focus-visible:-outline-offset-4"
+            className="time-dial min-w-0! px-1.5 focus-visible:-outline-offset-4"
           />
           <Button
             size="sm"

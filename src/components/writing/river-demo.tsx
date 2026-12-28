@@ -183,10 +183,10 @@ export function RiverDemo({ example }: { example: Example }) {
         {example === "drift" && <WindowGuide top={river.top} reflected />}
       </div>
       {example !== "sample" && (
-        <div className="mt-2 flex min-h-11 items-center gap-3">
+        <div className="mt-2 flex min-h-11 flex-wrap items-center gap-3">
           <Playback paused={paused} toggle={() => setPaused(!paused)} advance={() => setStep(step + 1)} />
           {example === "drift" ? (
-            <span className="font-normal leading-relaxed text-muted-foreground">{caption}</span>
+            <span className="flex-1 font-normal leading-relaxed text-muted-foreground">{caption}</span>
           ) : (
             <>
               <input

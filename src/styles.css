@@ -212,7 +212,7 @@
 }
 
 .time-dial {
-  @apply h-11 min-w-0 flex-1 cursor-ew-resize touch-pan-y appearance-none;
+  @apply h-11 min-w-24 flex-1 cursor-ew-resize touch-pan-y appearance-none;
   background: repeating-linear-gradient(to right, var(--muted-foreground) 0 3px, transparent 3px 7px) center / 100% 3px
     no-repeat;
   forced-color-adjust: none;
@@ -242,6 +242,11 @@
 ::view-transition-group(*) {
   animation-duration: 280ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Home lists every study too, so the Next title would fly across the page to its own tile. */
+:root:active-view-transition-type(home) .next-study * {
+  view-transition-name: none !important;
 }
 
 ::view-transition-old(root),
