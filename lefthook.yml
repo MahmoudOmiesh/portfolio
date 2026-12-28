@@ -13,7 +13,7 @@ pre-commit:
             run: bun oxfmt --write --no-error-on-unmatched-pattern {staged_files}
             stage_fixed: true
     - name: typecheck
-      glob: "*.{ts,tsx,mts,cts,mdx}"
+      glob: "*.{ts,tsx,mts,cts}"
       run: bun run typecheck
     - name: resume
       glob: "resume/resume.tex"

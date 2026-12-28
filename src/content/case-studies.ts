@@ -1,17 +1,13 @@
 import { notFound } from "@tanstack/react-router";
 
-import { profile } from "@/content/profile";
-import { pageHead } from "@/seo";
+import { articleHead } from "@/seo";
 
 import { projects } from "./projects";
-import { jobs, type Cover } from "./work";
+import { jobs, type Story } from "./work";
 
-export type CaseStudy = {
+export type CaseStudy = Story & {
   to: "/work/$slug" | "/projects/$slug";
-  slug: string;
   path: string;
-  title: string;
-  cover: Cover;
   heading: string;
   details: string[];
   site?: string;
@@ -20,7 +16,7 @@ export type CaseStudy = {
 
 const caseStudy = (
   to: CaseStudy["to"],
-  { slug, title, cover }: Pick<CaseStudy, "slug" | "title" | "cover">,
+  { slug, title, cover }: Story,
   about: Pick<CaseStudy, "heading" | "details" | "site" | "description">,
 ): CaseStudy => ({ to, slug, path: to.replace("$slug", slug), title, cover, ...about });
 
@@ -52,5 +48,4 @@ export function findCaseStudy(to: CaseStudy["to"], slug: string) {
   return study;
 }
 
-export const caseStudyHead = (study: CaseStudy | undefined) =>
-  study ? pageHead(study.path, `${study.title} | ${profile.name}`, study.description) : {};
+export const caseStudyHead = (study: CaseStudy | undefined) => (study ? articleHead(study) : {});

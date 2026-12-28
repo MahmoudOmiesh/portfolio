@@ -27,7 +27,7 @@ function Hero() {
         <NileScene />
         <nav
           aria-label="Main"
-          className="flex flex-wrap gap-x-4 max-[22rem]:gap-x-2 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4"
+          className="flex flex-wrap gap-x-4 max-[22rem]:gap-x-2 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4 pointer-fine:[&_a]:hover:underline"
         >
           {["Work", "Projects", "Writing"].map((label) => {
             const id = label.toLowerCase();
@@ -40,19 +40,16 @@ function Hero() {
           })}
         </nav>
       </div>
-      <div className="mx-auto my-auto px-4 pt-3 text-center">
-        <h1 className="mx-auto motion-safe:animate-hero-enter text-[clamp(2rem,10.3vw,3rem)] leading-[1.06] font-[690] tracking-[-0.048em] text-balance sm:text-[clamp(2.875rem,min(5.5vw,7.2svh),4.25rem)]">
+      <div className="m-auto px-4 pt-3 text-center">
+        <h1 className="motion-safe:animate-hero-enter text-[clamp(2rem,10.3vw,3rem)] leading-[1.06] font-[690] tracking-[-0.048em] text-balance sm:text-[clamp(2.875rem,min(5.5vw,7.2svh),4.25rem)]">
           {profile.name}
         </h1>
         <p className="mt-1.5 motion-safe:animate-hero-enter text-lg leading-tight font-[550] tracking-tight motion-safe:[animation-delay:60ms] sm:text-[1.3125rem]">
           {profile.role}
         </p>
         <div className="hero-actions mt-[clamp(0.75rem,2svh,1.375rem)] flex motion-safe:animate-hero-enter flex-wrap items-center justify-center gap-x-4 motion-safe:[animation-delay:150ms] sm:gap-x-7">
-          <ExternalLink
-            href={profile.links.resume}
-            className={buttonVariants({ size: "lg", className: "contact-link shadow-sm" })}
-          >
-            <FileTextIcon aria-hidden className="size-[1.125rem]" /> Résumé
+          <ExternalLink href={profile.links.resume} className={buttonVariants({ className: "contact-link shadow-sm" })}>
+            <FileTextIcon className="size-[1.125rem]" /> Résumé
           </ExternalLink>
           <SocialLinks />
         </div>
@@ -67,15 +64,12 @@ function Home() {
       <Hero />
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <section aria-labelledby="work" className="pt-24">
-          <SectionTitle id="work">
-            <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
-              <path fill="#ffae73" d="M1 5h16v10H1z" />
-              <path
-                fillRule="evenodd"
-                d="M6 0h6v1h1v2h4v1h1v11h-1v1H1v-1H0V4h1V3h4V1h1zm1 2v1h4V2zM2 5v3h6V7h2v1h6V5zm0 5v4h14v-4h-6v1H8v-1z"
-              />
-            </svg>
-            Work
+          <SectionTitle id="work" title="Work">
+            <path fill="#ffae73" d="M1 5h16v10H1z" />
+            <path
+              fillRule="evenodd"
+              d="M6 0h6v1h1v2h4v1h1v11h-1v1H1v-1H0V4h1V3h4V1h1zm1 2v1h4V2zM2 5v3h6V7h2v1h6V5zm0 5v4h14v-4h-6v1H8v-1z"
+            />
           </SectionTitle>
           <ol className="flex flex-col gap-16 md:gap-24">
             {jobs.map((job, jobIndex) => (
@@ -98,12 +92,9 @@ function Home() {
           </ol>
         </section>
         <section aria-labelledby="projects" className="mt-20 sm:mt-24">
-          <SectionTitle id="projects">
-            <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
-              <path fill="#aa99ed" d="M1 2h6v2h10v10H1z" />
-              <path fillRule="evenodd" d="M1 1h6v1h1v1h9v1h1v10h-1v1H1v-1H0V2h1zm1 2v3h14V5H7V4H6V3zm0 5v5h14V8z" />
-            </svg>
-            Projects
+          <SectionTitle id="projects" title="Projects">
+            <path fill="#aa99ed" d="M1 2h6v2h10v10H1z" />
+            <path fillRule="evenodd" d="M1 1h6v1h1v1h9v1h1v10h-1v1H1v-1H0V2h1zm1 2v3h14V5H7V4H6V3zm0 5v5h14V8z" />
           </SectionTitle>
           <ul className="flex flex-col gap-16 md:gap-24">
             {projects.map((project) => (
@@ -114,28 +105,25 @@ function Home() {
           </ul>
         </section>
         <section aria-labelledby="writing" className="mt-20 sm:mt-24">
-          <SectionTitle id="writing">
-            <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
-              <path fill="#8fc7a6" d="M3 1h12v14H3z" />
-              <path
-                fillRule="evenodd"
-                d="M3 0h12v1h1v14h-1v1H3v-1H2V1h1zm1 2v12h10V2zm2 2h6v2H6zm0 3h6v2H6zm0 3h4v2H6z"
-              />
-            </svg>
-            Writing
+          <SectionTitle id="writing" title="Writing">
+            <path fill="#8fc7a6" d="M3 1h12v14H3z" />
+            <path
+              fillRule="evenodd"
+              d="M3 0h12v1h1v14h-1v1H3v-1H2V1h1zm1 2v12h10V2zm2 2h6v2H6zm0 3h6v2H6zm0 3h4v2H6z"
+            />
           </SectionTitle>
           <div className="grid gap-9">
             {[nile, monorepo].map((post) => (
               <Link
                 key={post.path}
                 to={post.path}
-                className="group grid gap-2 rounded-sm focus-visible:outline-offset-6 md:grid-cols-3 md:gap-8"
+                className="group grid gap-2 focus-visible:outline-offset-6 md:grid-cols-3 md:gap-8"
               >
                 <p className="text-sm text-muted-foreground md:pt-1.5">{post.date}</p>
                 <div className="md:col-span-2">
                   <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight text-balance transition-colors group-hover:text-brand group-focus-visible:text-brand sm:text-2xl">
                     {post.title}
-                    <ArrowRightIcon aria-hidden className="size-5 shrink-0" />
+                    <ArrowRightIcon className="size-5 shrink-0" />
                   </h3>
                   <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{post.description}</p>
                 </div>
@@ -148,14 +136,17 @@ function Home() {
   );
 }
 
-function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+function SectionTitle({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <h2
       id={id}
       tabIndex={-1}
       className="mb-8 flex items-center gap-3 text-4xl font-bold tracking-[-0.045em] outline-none sm:text-[2.625rem]"
     >
-      {children}
+      <svg aria-hidden viewBox="0 0 18 16" className="size-[0.75em]" fill="currentColor">
+        {children}
+      </svg>
+      {title}
     </h2>
   );
 }

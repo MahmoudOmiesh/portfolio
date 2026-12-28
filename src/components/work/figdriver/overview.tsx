@@ -168,7 +168,7 @@ export function FigdriverSteps() {
           data-note="Edit"
           className="felucca-note absolute inset-x-0 top-0 flex h-[18cqw] items-center justify-center gap-[3cqw]"
         >
-          Sunset sail{" "}
+          Sunset sail
           <strong className="text-[4.4cqw]">
             {oldPrice} → {newPrice}
           </strong>
@@ -212,7 +212,7 @@ export function FigmaViews() {
             height="1800"
             loading="lazy"
             alt="Little Felucca in Figma with the Sunset card selected. The Design panel shows its Time, Title, Details and Price."
-            className="block h-auto w-full"
+            className="w-full"
           />
           {view > 0 && (
             <img

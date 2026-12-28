@@ -78,6 +78,7 @@
 
   .felucca-note {
     opacity: 0;
+    transform: translateY(1.5cqw);
     font-size: clamp(0.75rem, 3.5cqw, 1.125rem);
     font-weight: 600;
     line-height: 1.3;
@@ -115,6 +116,7 @@
     }
     &:not([data-step="Page"]) .felucca-page {
       opacity: 0;
+      transform: translateY(-38cqw);
     }
     &[data-step="Cards"] [data-trip] {
       transform: translate(var(--offset), -1cqw) scale(0.64);
@@ -148,18 +150,10 @@
         transition-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
       }
 
-      &:not([data-step="Page"]) .felucca-page {
-        transform: translateY(-38cqw);
-      }
-
       .felucca-note {
         transition-duration: 200ms, 150ms;
         transition-timing-function: var(--ease-out-strong);
       }
-    }
-
-    .felucca-note {
-      transform: translateY(1.5cqw);
     }
   }
 }

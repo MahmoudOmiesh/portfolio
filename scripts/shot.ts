@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { globSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -51,16 +51,9 @@ const out = resolve(values.out);
 
 mkdirSync(out, { recursive: true });
 
-const browsers = join(homedir(), ".cache/ms-playwright");
-
 const chrome =
   process.env.CHROME ??
-  readdirSync(browsers, { withFileTypes: true })
-    .filter((entry) => entry.name.startsWith("chromium-"))
-    .map((entry) => join(browsers, entry.name, "chrome-linux64/chrome"))
-    .filter((path) => existsSync(path))
-    .sort()
-    .at(-1);
+  globSync(join(homedir(), ".cache/ms-playwright/chromium-*/chrome-linux64/chrome")).sort().at(-1);
 
 if (!chrome) throw new Error("No Chromium found. Set CHROME or run `bunx playwright install chromium`.");
 

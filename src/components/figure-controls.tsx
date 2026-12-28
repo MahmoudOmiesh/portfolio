@@ -32,11 +32,11 @@ export function PlayButton({
       onClick={onClick}
     >
       {finished ? (
-        <RotateCcwIcon aria-hidden />
+        <RotateCcwIcon />
       ) : playing ? (
-        <PauseIcon aria-hidden className="fill-current" />
+        <PauseIcon className="fill-current" />
       ) : (
-        <PlayIcon aria-hidden className="ml-0.5 fill-current" />
+        <PlayIcon className="ml-0.5 fill-current" />
       )}
     </Button>
   );

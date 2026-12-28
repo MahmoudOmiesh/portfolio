@@ -1,12 +1,9 @@
-import type { Cover } from "./work";
+import type { Story } from "./work";
 
-type Project = {
-  slug: string;
-  title: string;
+type Project = Story & {
   kind: string;
   year: string;
   summary: string;
-  cover: Cover;
 };
 
 export const projects: Project[] = [

@@ -44,8 +44,6 @@ export function usePlayback(id: Player, duration: number) {
   }
 
   function toggle() {
-    seen.current = true;
-
     if (finished) setTime(0);
     setActive(playing ? null : id);
   }

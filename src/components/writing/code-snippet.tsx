@@ -12,15 +12,10 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block";
 
-const typescript = Prism.languages.insertBefore(
-  "typescript",
-  "operator",
-  {
-    "type-name": /\b[A-Z][\w$]*\b/,
-    property: /\b[a-z_]\w*(?=\s*:)/,
-  },
-  { typescript: Prism.languages.typescript },
-);
+Prism.languages.insertBefore("typescript", "operator", {
+  "type-name": /\b[A-Z][\w$]*\b/,
+  property: /\b[a-z_]\w*(?=\s*:)/,
+});
 
 function wrapPath(value: string) {
   if (!value.includes("/")) return value;
@@ -37,21 +32,12 @@ function wrapPath(value: string) {
   ));
 }
 
-export function CodeSnippet({
-  source,
-  filename,
-  language = "ts",
-}: {
-  source: string;
-  filename?: string;
-  language?: string;
-}) {
-  const grammar = language === "ts" || language === "typescript" ? typescript : Prism.languages[language];
-  const lines = useTokenize({ prism: Prism, code: source, language, grammar });
+export function CodeSnippet({ source, filename, language }: { source: string; filename?: string; language: string }) {
+  const lines = useTokenize({ prism: Prism, code: source, language, grammar: Prism.languages[language] });
 
   const actions = (
     <CodeBlockActions>
-      <CodeBlockCopyButton key={source} value={source} size="icon" />
+      <CodeBlockCopyButton value={source} size="icon" />
     </CodeBlockActions>
   );
 
@@ -60,7 +46,7 @@ export function CodeSnippet({
       {filename ? (
         <CodeBlockHeader>
           <CodeBlockTitle>
-            <FileCode2Icon aria-hidden />
+            <FileCode2Icon />
             {filename}
           </CodeBlockTitle>
           {actions}
@@ -72,7 +58,7 @@ export function CodeSnippet({
         {lines.map((line, index) => (
           <CodeBlockLine
             key={index}
-            wrapIndent={Math.min(8, 2 + (line[0]?.content.match(/^ +/)?.[0].length ?? 0))}
+            wrapIndent={Math.min(8, 2 + (line[0].content.match(/^ +/)?.[0].length ?? 0))}
             className={filename ? undefined : "first:pe-12"}
           >
             {line.map((token, tokenIndex) => (

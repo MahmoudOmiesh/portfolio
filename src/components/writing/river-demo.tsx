@@ -33,7 +33,7 @@ function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
     onPointer(event: PointerEvent) {
       if (previous?.example !== "boat" || previous.paused) return;
       const x = Math.floor((event.offsetX * canvas.width) / canvas.clientWidth);
-      const y = Math.floor((event.offsetY * canvas.height) / canvas.clientHeight) + panorama.top;
+      const y = Math.floor((event.offsetY * canvas.height) / canvas.clientHeight);
       const latest = ripples.at(-1);
 
       if (y < horizon || (latest && seconds - latest.start < 0.1)) return;
@@ -59,25 +59,20 @@ function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
         onlyStreak: example === "sample" ? onlyStreak : undefined,
       });
 
-      const frame = canvas.parentElement;
+      const style = canvas.closest("figure")?.style;
 
-      if (frame && streak) {
-        frame.style.setProperty("--column", String(streak.x - left));
-        frame.style.setProperty("--length", String(streak.length));
-      }
-
-      if (example === "sample" && streak) {
-        const palette = canvas.closest("figure")?.style;
-
+      if (style && streak) {
         const color = (x: number, y: number) => {
           const index = (width * y + x) * 4;
 
           return "rgb(" + image.data.slice(index, index + 3).join(" ") + ")";
         };
 
-        palette?.setProperty("--window", color(streak.x, litWindow.y));
-        palette?.setProperty("--water", color(streak.x - 1, onlyStreak.y));
-        palette?.setProperty("--line", color(streak.x, onlyStreak.y));
+        style.setProperty("--column", String(streak.x - left));
+        style.setProperty("--length", String(streak.length));
+        style.setProperty("--window", color(streak.x, litWindow.y));
+        style.setProperty("--water", color(streak.x - 1, onlyStreak.y));
+        style.setProperty("--line", color(streak.x, onlyStreak.y));
       }
 
       context.putImageData(image, -left, -top);
@@ -96,8 +91,8 @@ function Playback({ paused, toggle, advance }: { paused: boolean; toggle: () => 
         onClick={toggle}
       >
         <span className="grid place-items-center *:col-start-1 *:row-start-1 *:transition-[opacity,filter,scale] *:duration-300 *:ease-[cubic-bezier(0.2,0,0,1)] *:data-[hidden=true]:scale-25 *:data-[hidden=true]:opacity-0 *:data-[hidden=true]:blur-xs">
-          <PlayIcon aria-hidden data-hidden={!paused} className="ml-0.5 fill-current" />
-          <PauseIcon aria-hidden data-hidden={paused} className="fill-current" />
+          <PlayIcon data-hidden={!paused} className="ml-0.5 fill-current" />
+          <PauseIcon data-hidden={paused} className="fill-current" />
         </span>
       </Button>
       <Button
@@ -107,7 +102,7 @@ function Playback({ paused, toggle, advance }: { paused: boolean; toggle: () => 
         aria-label="Advance animation by a quarter second"
         onClick={advance}
       >
-        <StepForwardIcon aria-hidden />
+        <StepForwardIcon />
       </Button>
     </>
   );
@@ -119,7 +114,7 @@ function StreakGuide() {
   const unit = 100 / closeUp.width + "%";
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 text-xs font-medium text-white sm:text-sm">
+    <div aria-hidden className="pointer-events-none absolute inset-0 text-xs text-white sm:text-sm">
       <div className="absolute left-[4%] right-[57%] flex -translate-y-1/2 items-center" style={{ top: source }}>
         <span className="rounded-md bg-[#161228]/95 px-2 py-1">1 yellow pixel</span>
         <span className="flex-1 border-t border-dashed border-white" />
@@ -134,7 +129,7 @@ function StreakGuide() {
           <div className="absolute bottom-0 left-[-0.5px] size-2 -translate-x-1/2 rotate-45 border-r border-b border-white" />
         </div>
         <div
-          className="absolute top-full flex -translate-y-1/2 outline-1 outline-offset-2 outline-white"
+          className="absolute top-full -translate-y-1/2 outline-1 outline-offset-2 outline-white"
           style={{
             width: "calc(var(--length) * 100%)",
             aspectRatio: "var(--length)",
@@ -169,7 +164,7 @@ export function RiverDemo({ example }: { example: Example }) {
         : "Watch the little box in the water. The streak flickers while the window above it stays lit.";
 
   return (
-    <figure data-river={example} className="my-7 text-sm font-medium text-foreground">
+    <figure className="my-7 text-sm font-medium text-foreground">
       <div className="relative overflow-clip rounded-xl bg-muted image-outline">
         <canvas
           ref={ref}
@@ -182,7 +177,7 @@ export function RiverDemo({ example }: { example: Example }) {
                 ? "A sailboat on the Nile between two palm-lined banks"
                 : "The lights of Cairo reflected in the Nile"
           }
-          className="block w-full [image-rendering:pixelated]"
+          className="w-full [image-rendering:pixelated]"
         />
         {example === "sample" && <StreakGuide />}
         {example === "drift" && <WindowGuide top={river.top} reflected />}
@@ -195,7 +190,7 @@ export function RiverDemo({ example }: { example: Example }) {
           ) : (
             <>
               <input
-                className="time-dial h-11 min-w-0 flex-1 cursor-ew-resize touch-pan-y appearance-none"
+                className="time-dial"
                 type="range"
                 min="4"
                 max="22"
@@ -211,7 +206,7 @@ export function RiverDemo({ example }: { example: Example }) {
         </div>
       )}
       {example !== "drift" && (
-        <figcaption className="mt-3 text-sm leading-relaxed font-normal text-pretty text-muted-foreground">
+        <figcaption className="mt-3 leading-relaxed font-normal text-pretty text-muted-foreground">
           {example === "sample" ? (
             <>
               <span className="sr-only">{caption}</span>
@@ -276,7 +271,7 @@ function PixelFrame({ wall }: { wall: boolean }) {
           ref={ref}
           width={14}
           height={11}
-          className="block w-full [image-rendering:pixelated]"
+          className="w-full [image-rendering:pixelated]"
           aria-label={
             wall
               ? "The pixel just left of the window gives the line its dark purple color."
@@ -311,7 +306,7 @@ function PixelFrame({ wall }: { wall: boolean }) {
 
 export function FlickerFrames() {
   return (
-    <div className="my-7 grid grid-cols-2 gap-3 sm:gap-5" data-drawing="frames">
+    <div className="my-7 grid grid-cols-2 gap-3 sm:gap-5">
       <PixelFrame wall={false} />
       <PixelFrame wall />
     </div>

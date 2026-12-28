@@ -1,11 +1,11 @@
-export type Cover = {
+type Cover = {
   src: string;
   width: number;
   height: number;
   phone?: { zoom: number; origin: string };
 };
 
-type Story = {
+export type Story = {
   slug: string;
   title: string;
   cover: Cover;

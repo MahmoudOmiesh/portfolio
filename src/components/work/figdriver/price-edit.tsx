@@ -93,7 +93,7 @@ export function PriceEdit() {
       <div className="mt-3 flex items-center gap-3">
         <PlayButton label="the price edit" playing={playing} finished={finished} onClick={toggle} allowReducedMotion />
         <input
-          className="time-dial h-11 min-w-0 flex-1 cursor-ew-resize touch-pan-y appearance-none"
+          className="time-dial"
           type="range"
           min={0}
           max={duration}

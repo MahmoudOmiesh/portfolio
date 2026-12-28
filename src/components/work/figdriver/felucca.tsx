@@ -60,7 +60,7 @@ export function Trip({
   const trip = trips[time];
 
   return (
-    <div className="@container/trip">
+    <div className="@container">
       <div className={cn("felucca-card", selected && "felucca-selected")}>
         <img
           src={`/figdriver/${time}.svg`}

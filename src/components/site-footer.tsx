@@ -69,12 +69,12 @@ export function SiteFooter() {
             onPointerLeave={() => setOpen(false)}
             onFocus={() => setOpen(true)}
             onBlur={() => setOpen(false)}
-            className={buttonVariants({ size: "lg", className: "contact-link mt-5" })}
+            className={buttonVariants({ className: "contact-link mt-5" })}
           >
-            <MailIcon aria-hidden className="size-[1.125rem]" /> Email me
+            <MailIcon className="size-[1.125rem]" /> Email me
           </a>
         </div>
-        <EnvelopeField open={open} className="h-52 w-full text-foreground max-md:hidden" />
+        <EnvelopeField open={open} className="h-52 w-full max-md:hidden" />
       </div>
       <div className="mt-16 flex items-center justify-between gap-4 text-sm text-muted-foreground sm:mt-20">
         <p>

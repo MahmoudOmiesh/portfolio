@@ -80,10 +80,7 @@ function SectionMenu({ headings }: { headings: Heading[] }) {
     <details ref={ref} className="group mt-6 border-y md:hidden">
       <summary className="flex cursor-pointer list-none items-center justify-between py-3 select-none active:text-foreground [&::-webkit-details-marker]:hidden">
         Contents
-        <ChevronDownIcon
-          aria-hidden
-          className="size-4 transition-transform duration-150 ease-out-strong group-open:rotate-180"
-        />
+        <ChevronDownIcon className="size-4 transition-transform duration-150 ease-out-strong group-open:rotate-180" />
       </summary>
       <ul className="pb-2">
         {headings.map(({ id, text }) => (

@@ -36,7 +36,7 @@ export function SocialLinks() {
             href={href}
             className="flex items-center gap-2 py-3 text-[0.9375rem] font-semibold underline-offset-4 hover:underline"
           >
-            <Icon aria-hidden className="size-[1.125rem]" />
+            <Icon className="size-[1.125rem]" />
             {label}
           </ExternalLink>
         </li>
@@ -57,7 +57,7 @@ export function SocialIcons() {
                   render={<ExternalLink href={href} aria-label={label} />}
                   className={buttonVariants({ variant: "ghost", size: "icon", className: "pointer-coarse:size-11" })}
                 >
-                  <Icon aria-hidden />
+                  <Icon />
                 </TooltipTrigger>
                 <TooltipContent>{label}</TooltipContent>
               </Tooltip>

@@ -14,3 +14,6 @@ export function pageHead(path: string, title: string, description: string) {
     links: [{ rel: "canonical", href: url }],
   };
 }
+
+export const articleHead = ({ path, title, description }: { path: string; title: string; description: string }) =>
+  pageHead(path, `${title} | ${profile.name}`, description);

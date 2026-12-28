@@ -9,8 +9,6 @@ import { WindowGuide, height, hour, onlyStreak, rows, still, width } from "./riv
 const top = 49;
 const atRow = (y: number) => ((y - top + 0.5) * 100) / (height - top) + "%";
 
-const districts = 12;
-
 const layers = [
   { name: "Sky", steps: 1, stopAfter: "sky", detail: "I paint the sky and water in bands of color." },
   {
@@ -22,7 +20,7 @@ const layers = [
   { name: "City", steps: 40, stopAfter: "buildings", detail: "Two rows of buildings cover the bases of the pyramids." },
   {
     name: "Lights",
-    steps: districts,
+    steps: 12,
     stopAfter: "city",
     detail: "Each light is one yellow pixel. I’ll use the one in the square.",
   },
@@ -90,7 +88,7 @@ function paintLayers(_canvas: HTMLCanvasElement, context: CanvasRenderingContext
       } else if (layers[index].stopAfter === "buildings") {
         context.putImageData(pictures[index], 0, -top, 0, horizon - next, width, next);
       } else {
-        context.putImageData(pictures[index], 0, -top, 0, 0, Math.ceil((next * width) / districts), height);
+        context.putImageData(pictures[index], 0, -top, 0, 0, Math.ceil((next * width) / steps), height);
       }
     },
   };
@@ -136,14 +134,14 @@ export function SceneLayers() {
   }
 
   return (
-    <figure data-drawing="layers" className="my-7">
+    <figure className="my-7">
       <div className="relative overflow-clip rounded-xl bg-muted image-outline">
         <canvas
           ref={ref}
           width={width}
           height={height - top}
           aria-label={layers[stage].detail}
-          className="block w-full [image-rendering:pixelated]"
+          className="w-full [image-rendering:pixelated]"
         />
         {stage === last && <WindowGuide top={top} label="One window" />}
       </div>
@@ -180,14 +178,14 @@ export function PaintRows() {
   const target = horizon + count - 1;
 
   return (
-    <figure data-drawing="rows" className="my-7">
+    <figure className="my-7">
       <div className="relative overflow-clip rounded-xl bg-muted image-outline">
         <canvas
           ref={ref}
           width={width}
           height={height - top}
           aria-label={`Row ${count} of the river gets its colors ${distance} pixels above the bank.`}
-          className="block w-full [image-rendering:pixelated]"
+          className="w-full [image-rendering:pixelated]"
         />
         <div
           className="pointer-events-none absolute inset-x-0 border-t border-dashed border-white/70"
@@ -220,7 +218,7 @@ export function PaintRows() {
           max={rows}
           value={count}
           onChange={(e) => setCount(e.currentTarget.valueAsNumber)}
-          className="time-dial h-11 min-w-0 flex-1 cursor-ew-resize touch-pan-y appearance-none"
+          className="time-dial"
         />
         <span className="w-14 text-right tabular-nums">
           {count} / {rows}

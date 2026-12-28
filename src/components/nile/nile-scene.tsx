@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { profile } from "@/content/profile";
 
 import { clockTime } from "./clock";
-import { drawScene, height, horizon, isNight, rippleDuration, width, type Ripple } from "./scene";
+import { drawScene, horizon, isNight, rippleDuration, type Ripple } from "./scene";
 
 const clockOptions = {
   timeZone: profile.location.timeZone,
@@ -117,8 +117,6 @@ export function NileScene() {
     <>
       <canvas
         ref={ref}
-        width={width}
-        height={height}
         aria-hidden
         suppressHydrationWarning
         className="absolute inset-0 -z-10 size-full [image-rendering:pixelated]"
@@ -147,7 +145,7 @@ export function NileScene() {
             {minutes}
             <span className="max-[26rem]:sr-only"> in {profile.location.place}</span>
           </span>
-          <ChevronDownIcon aria-hidden className="size-4" />
+          <ChevronDownIcon className="size-4" />
         </PopoverTrigger>
         <PopoverContent align="start" aria-label={timeLabel} className="flex-row items-center rounded-full py-1 pl-4">
           <input
@@ -159,7 +157,7 @@ export function NileScene() {
             aria-label={timeLabel}
             aria-valuetext={label}
             onChange={(event) => setPreview(event.currentTarget.valueAsNumber)}
-            className="time-dial h-11 min-w-0 flex-1 cursor-ew-resize touch-pan-y appearance-none px-1.5 focus-visible:-outline-offset-4"
+            className="time-dial px-1.5 focus-visible:-outline-offset-4"
           />
           <Button
             size="sm"

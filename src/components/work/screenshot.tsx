@@ -12,14 +12,12 @@ export function Screenshot({
   width,
   height,
   caption,
-  narrow,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   caption: string;
-  narrow?: boolean;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [origin, setOrigin] = useState<string>();
@@ -49,23 +47,18 @@ export function Screenshot({
           setZoomed(undefined);
         }}
       >
-        <div
-          className={cn(
-            "group relative transition-transform duration-150 ease-out-strong motion-safe:has-active:scale-[0.985]",
-            narrow && "mx-auto max-w-64",
-          )}
-        >
+        <div className="group relative transition-transform duration-150 ease-out-strong motion-safe:has-active:scale-[0.985]">
           <img
             src={src}
             alt={alt}
             width={width}
             height={height}
             loading="lazy"
-            className="image-outline block h-auto w-full rounded-lg"
+            className="image-outline w-full rounded-lg"
           />
           <DialogTrigger aria-label={`Enlarge: ${caption}`} className="absolute inset-0 cursor-zoom-in rounded-lg">
             <span className="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 pointer-coarse:opacity-100">
-              <Maximize2Icon aria-hidden className="size-4" />
+              <Maximize2Icon className="size-4" />
             </span>
           </DialogTrigger>
         </div>
@@ -91,14 +84,12 @@ export function Screenshot({
                 zoom((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
               }}
               className={cn(
-                "image-outline m-auto block rounded-lg",
-                zoomed ? "max-w-none cursor-zoom-out" : "size-auto max-h-full max-w-full cursor-zoom-in object-contain",
+                "image-outline m-auto rounded-lg",
+                zoomed ? "max-w-none cursor-zoom-out" : "size-auto max-h-full cursor-zoom-in object-contain",
               )}
             />
           </div>
-          <DialogDescription className="mx-auto max-w-prose text-center text-sm text-white/70">
-            {caption}
-          </DialogDescription>
+          <DialogDescription className="mx-auto max-w-prose text-center text-white/70">{caption}</DialogDescription>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -110,7 +101,7 @@ export function Screenshot({
           </Button>
         </DialogContent>
       </Dialog>
-      <figcaption className={cn("mt-3 text-sm text-muted-foreground", narrow && "text-center")}>{caption}</figcaption>
+      <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
     </figure>
   );
 }

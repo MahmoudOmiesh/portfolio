@@ -29,10 +29,7 @@ export function Article({
         to="/"
         className="group -mt-2 mb-8 inline-flex items-center gap-2 py-2 font-pixel text-lg font-medium transition-colors hover:text-brand active:text-brand sm:mb-12"
       >
-        <ArrowLeftIcon
-          aria-hidden
-          className="size-4 transition-transform duration-150 ease-out-strong motion-safe:group-hover:-translate-x-0.5"
-        />
+        <ArrowLeftIcon className="size-4 transition-transform duration-150 ease-out-strong motion-safe:group-hover:-translate-x-0.5" />
         {profile.name}
       </Link>
       <h1
