@@ -5,6 +5,7 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
+import { highlight } from "./highlight";
 import { remarkHeadings } from "./remark-headings";
 import { profile } from "./src/content/profile";
 
@@ -31,7 +32,7 @@ export default defineConfig({
             code: (_, { value, lang, meta }) => ({
               type: "element",
               tagName: "CodeSnippet",
-              properties: { source: value, language: lang ?? "text", filename: meta },
+              properties: { source: value, lines: JSON.stringify(highlight(value, lang ?? "text")), filename: meta },
               children: [],
             }),
           },

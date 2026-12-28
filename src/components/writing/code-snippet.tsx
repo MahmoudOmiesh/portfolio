@@ -1,5 +1,5 @@
 import { FileCode2Icon } from "lucide-react";
-import { Prism, useTokenize } from "prism-react-renderer";
+import type { Token } from "prism-react-renderer";
 import { Fragment } from "react";
 
 import {
@@ -11,11 +11,6 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
 } from "@/components/ui/code-block";
-
-Prism.languages.insertBefore("typescript", "operator", {
-  "type-name": /\b[A-Z][\w$]*\b/,
-  property: /\b[a-z_]\w*(?=\s*:)/,
-});
 
 function wrapPath(value: string) {
   if (!value.includes("/")) return value;
@@ -32,8 +27,8 @@ function wrapPath(value: string) {
   ));
 }
 
-export function CodeSnippet({ source, filename, language }: { source: string; filename?: string; language: string }) {
-  const lines = useTokenize({ prism: Prism, code: source, language, grammar: Prism.languages[language] });
+export function CodeSnippet({ source, lines, filename }: { source: string; lines: string; filename?: string }) {
+  const tokens: Token[][] = JSON.parse(lines);
 
   const actions = (
     <CodeBlockActions>
@@ -55,7 +50,7 @@ export function CodeSnippet({ source, filename, language }: { source: string; fi
         actions
       )}
       <CodeBlockContent wrap aria-label={filename ?? "Code example"}>
-        {lines.map((line, index) => (
+        {tokens.map((line, index) => (
           <CodeBlockLine
             key={index}
             wrapIndent={Math.min(8, 2 + (line[0].content.match(/^ +/)?.[0].length ?? 0))}
