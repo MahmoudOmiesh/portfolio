@@ -19,7 +19,7 @@ export function Screenshot({
   height: number;
   caption: string;
 }) {
-  const scroller = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLElement>(null);
   const [origin, setOrigin] = useState<string>();
   const image = useRef<HTMLImageElement>(null);
   const [zoomed, setZoomed] = useState<number>();
@@ -64,12 +64,18 @@ export function Screenshot({
         </div>
         <DialogContent
           style={{ transformOrigin: origin }}
-          className="pointer-events-none inset-y-0 right-[env(safe-area-inset-right)] left-[env(safe-area-inset-left)] flex w-auto max-w-none translate-none flex-col justify-center gap-3 rounded-none bg-transparent p-4 pt-12 text-white ring-0 *:pointer-events-auto sm:max-w-none sm:p-8 sm:pt-12 motion-safe:sm:data-starting-style:scale-60 motion-safe:sm:data-ending-style:scale-60"
+          className="pointer-events-none inset-y-0 right-[env(safe-area-inset-right)] left-[env(safe-area-inset-left)] flex w-auto max-w-none translate-none flex-col justify-center gap-3 rounded-none bg-transparent p-4 pt-12 text-white ring-0 *:pointer-events-auto *:outline-white sm:max-w-none sm:p-8 sm:pt-12 motion-safe:sm:data-starting-style:scale-60 motion-safe:sm:data-ending-style:scale-60"
         >
           <DialogTitle className="sr-only">{alt}</DialogTitle>
-          <div
+          <section
             ref={scroller}
-            className={cn("flex min-h-0 rounded-lg", zoomed ? "overflow-auto overscroll-contain" : "overflow-hidden")}
+            aria-label={zoomed ? alt : undefined}
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- arrow keys pan the zoomed image
+            tabIndex={zoomed ? 0 : undefined}
+            className={cn(
+              "flex min-h-0 rounded-lg",
+              zoomed ? "overflow-auto overscroll-contain" : "pointer-events-none! overflow-hidden",
+            )}
           >
             <img
               src={src}
@@ -84,11 +90,11 @@ export function Screenshot({
                 zoom((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
               }}
               className={cn(
-                "image-outline m-auto rounded-lg",
+                "pointer-events-auto image-outline m-auto rounded-lg",
                 zoomed ? "max-w-none cursor-zoom-out" : "size-auto max-h-full cursor-zoom-in object-contain",
               )}
             />
-          </div>
+          </section>
           <DialogDescription className="mx-auto max-w-prose text-center text-white/70">{caption}</DialogDescription>
           <Button
             variant="ghost"
