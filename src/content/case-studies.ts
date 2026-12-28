@@ -27,7 +27,7 @@ export const caseStudies = [
         heading: job.company,
         details: [job.role, job.location, job.period],
         site: job.site,
-        description: job.description,
+        description: story.description ?? job.description,
       }),
     ),
   ),

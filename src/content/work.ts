@@ -18,7 +18,7 @@ type Job = {
   period: string;
   site?: string;
   description: string;
-  stories: Story[];
+  stories: (Story & { description?: string })[];
 };
 
 export const jobs: Job[] = [
@@ -34,6 +34,7 @@ export const jobs: Job[] = [
       {
         slug: "firstimpact",
         title: "The FirstImpact platform",
+        description: "Online medical intake for people hurt in accidents.",
         cover: {
           src: "/firstimpact/intake.webp",
           width: 2420,
@@ -44,6 +45,7 @@ export const jobs: Job[] = [
       {
         slug: "firstimpact-review-tool",
         title: "The note review tool",
+        description: "A way for medical assistants and doctors to check visit notes together.",
         cover: {
           src: "/firstimpact/doctor-review.webp",
           width: 2140,
