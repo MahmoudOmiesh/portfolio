@@ -13,12 +13,12 @@ import appCss from "../styles.css?url";
 const { title, description } = profile.meta;
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "color-scheme", content: "light dark" },
-      { title },
+      { title: match._notFound ? `404 | ${profile.name}` : title },
       { name: "description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: profile.name },

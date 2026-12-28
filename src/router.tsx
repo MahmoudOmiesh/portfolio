@@ -6,6 +6,9 @@ export function getRouter() {
     routeTree,
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ["page"] : false) },
+    defaultViewTransition: {
+      types: ({ pathChanged, fromLocation, toLocation }) =>
+        pathChanged && [fromLocation?.pathname === "/" || toLocation.pathname === "/" ? "home" : "page"],
+    },
   });
 }

@@ -11,6 +11,7 @@ export function StoryArticle({ study: { slug, path, title, heading, details, sit
 
   return (
     <Article
+      key={path}
       title={title}
       slug={slug}
       content={articles[`/src/content${path}.mdx`]}
@@ -30,7 +31,7 @@ export function StoryArticle({ study: { slug, path, title, heading, details, sit
       footer={
         <>
           <Separator className="mt-24" />
-          <nav aria-label="Next case study" className="grid gap-6 pt-10 md:grid-cols-3 md:gap-8">
+          <nav aria-label="Next case study" className="next-study grid gap-6 pt-10 md:grid-cols-3 md:gap-8">
             <p className="font-pixel text-2xl font-medium">Next</p>
             <div className="md:col-span-2">
               <Tile {...next} />
