@@ -103,7 +103,9 @@ for (const path of paths)
 
       await page.waitForTimeout(300);
 
-      const name = `${values.name ?? (path.replace(/^\/|\/$/g, "").replace(/\W+/g, "-") || "home")}-${width}-${scheme}`;
+      const slug = path.replace(/^\/|\/$/g, "").replace(/\W+/g, "-") || "home";
+      const prefix = values.name && paths.length > 1 ? `${values.name}-${slug}` : (values.name ?? slug);
+      const name = `${prefix}-${width}-${scheme}`;
 
       if (!frames.length) {
         await act(page);
