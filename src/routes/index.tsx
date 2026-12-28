@@ -5,6 +5,7 @@ import { ExternalLink } from "@/components/external-link";
 import { NileScene } from "@/components/nile/nile-scene";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button";
+import { useSectionClick } from "@/components/work/section-nav";
 import { Tile } from "@/components/work/tile";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Hero() {
+  const onSectionClick = useSectionClick();
+
   return (
     <header className="nile-hero relative isolate flex min-h-[max(34rem,100svh)] flex-col max-sm:min-h-[max(33rem,100svh-1rem)]">
       <div className="flex flex-wrap items-center justify-between gap-x-4 max-[22rem]:gap-x-2 px-[4vw] pt-[clamp(0.5rem,2.5svh,2.5rem)] text-sm font-semibold sm:text-base">
@@ -26,9 +29,15 @@ function Hero() {
           aria-label="Main"
           className="flex flex-wrap gap-x-4 max-[22rem]:gap-x-2 sm:gap-x-9 [&_a]:py-3 [&_a]:underline-offset-4"
         >
-          <a href="#work">Work</a>
-          <a href="#projects">Projects</a>
-          <a href="#writing">Writing</a>
+          {["Work", "Projects", "Writing"].map((label) => {
+            const id = label.toLowerCase();
+
+            return (
+              <a key={id} href={`#${id}`} onClick={(event) => onSectionClick(event, id)}>
+                {label}
+              </a>
+            );
+          })}
         </nav>
       </div>
       <div className="mx-auto my-auto px-4 pt-3 text-center">
@@ -141,7 +150,11 @@ function Home() {
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-8 flex items-center gap-3 text-4xl font-bold tracking-[-0.045em] sm:text-[2.625rem]">
+    <h2
+      id={id}
+      tabIndex={-1}
+      className="mb-8 flex items-center gap-3 text-4xl font-bold tracking-[-0.045em] outline-none sm:text-[2.625rem]"
+    >
       {children}
     </h2>
   );

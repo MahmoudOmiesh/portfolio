@@ -13,7 +13,7 @@ export function SectionNav({ headings }: { headings: Heading[] }) {
   );
 }
 
-function useSectionClick() {
+export function useSectionClick() {
   const navigate = useNavigate();
 
   return (event: MouseEvent, id: string) => {
