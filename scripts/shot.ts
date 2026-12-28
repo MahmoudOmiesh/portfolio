@@ -117,10 +117,10 @@ for (const path of paths)
         await page.waitForTimeout(values.hover || values.focus || values.click ? 600 : 0);
         await capture(page, name);
       } else {
-        const start = performance.now();
         const strip: string[] = [];
 
         await act(page);
+        const start = performance.now();
 
         for (const at of frames) {
           await page.waitForTimeout(Math.max(0, at - (performance.now() - start)));

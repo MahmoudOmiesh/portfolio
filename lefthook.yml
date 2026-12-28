@@ -1,10 +1,17 @@
 pre-commit:
   parallel: true
   jobs:
-    - name: oxlint
-      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
-      run: bun oxlint --fix --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
+    - name: lint and format
+      group:
+        piped: true
+        jobs:
+          - name: oxlint
+            glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+            run: bun oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
+          - name: oxfmt
+            run: bun oxfmt --write --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
     - name: typecheck
       glob: "*.{ts,tsx,mts,cts,mdx}"
       run: bun run typecheck
@@ -17,9 +24,6 @@ pre-commit:
         - "src/content/profile.ts"
         - "scripts/og.tsx"
       run: bun run og && git add src/assets/opengraph-image.png public/favicon.svg public/favicon.ico
-    - name: oxfmt
-      run: bun oxfmt --write --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
 commit-msg:
   jobs:
     - name: no agent attribution
