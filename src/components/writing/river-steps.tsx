@@ -220,7 +220,7 @@ export function PaintRows() {
           onChange={(e) => setCount(e.currentTarget.valueAsNumber)}
           className="time-dial"
         />
-        <span className="w-14 text-right tabular-nums">
+        <span aria-hidden className="w-14 text-right tabular-nums">
           {count} / {rows}
         </span>
       </label>
@@ -228,7 +228,7 @@ export function PaintRows() {
         {target === onlyStreak.y
           ? `Row ${count} lines up with our window. The box below it marks the reflection.`
           : distance === 0
-            ? "The first row of water picks up the color of the bank."
+            ? "The first two rows of water pick up the color of the bank."
             : `Row ${count} gets its colors from ${distance} ${distance === 1 ? "pixel" : "pixels"} above the bank.`}
       </figcaption>
     </figure>

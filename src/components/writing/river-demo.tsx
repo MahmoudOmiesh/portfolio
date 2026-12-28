@@ -80,14 +80,24 @@ function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
   };
 }
 
-function Playback({ paused, toggle, advance }: { paused: boolean; toggle: () => void; advance: () => void }) {
+function Playback({
+  subject,
+  paused,
+  toggle,
+  advance,
+}: {
+  subject: string;
+  paused: boolean;
+  toggle: () => void;
+  advance: () => void;
+}) {
   return (
     <>
       <Button
         variant="secondary"
         size="icon-lg"
         className="size-11 cursor-pointer rounded-full motion-reduce:hidden"
-        aria-label={paused ? "Play animation" : "Pause animation"}
+        aria-label={`${paused ? "Play" : "Pause"} ${subject}`}
         onClick={toggle}
       >
         <span className="grid place-items-center *:col-start-1 *:row-start-1 *:transition-[opacity,filter,scale] *:duration-300 *:ease-[cubic-bezier(0.2,0,0,1)] *:data-[hidden=true]:scale-25 *:data-[hidden=true]:opacity-0 *:data-[hidden=true]:blur-xs">
@@ -99,7 +109,7 @@ function Playback({ paused, toggle, advance }: { paused: boolean; toggle: () => 
         variant="secondary"
         size="icon-lg"
         className="size-11 cursor-pointer rounded-full motion-safe:hidden"
-        aria-label="Advance animation by a quarter second"
+        aria-label={`Advance ${subject} by a quarter second`}
         onClick={advance}
       >
         <StepForwardIcon />
@@ -184,7 +194,12 @@ export function RiverDemo({ example }: { example: Example }) {
       </div>
       {example !== "sample" && (
         <div className="mt-2 flex min-h-11 flex-wrap items-center gap-3">
-          <Playback paused={paused} toggle={() => setPaused(!paused)} advance={() => setStep(step + 1)} />
+          <Playback
+            subject={example === "boat" ? "the sailboat" : "the city lights"}
+            paused={paused}
+            toggle={() => setPaused(!paused)}
+            advance={() => setStep(step + 1)}
+          />
           {example === "drift" ? (
             <span className="flex-1 font-normal leading-relaxed text-muted-foreground">{caption}</span>
           ) : (
@@ -210,7 +225,10 @@ export function RiverDemo({ example }: { example: Example }) {
           {example === "sample" ? (
             <>
               <span className="sr-only">{caption}</span>
-              <span aria-hidden className="flex items-center justify-center gap-4 pt-1 text-xs sm:gap-7 sm:text-sm">
+              <span
+                aria-hidden
+                className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs sm:gap-7 sm:text-sm"
+              >
                 <span className="grid justify-items-center gap-1">
                   <i className="size-6 rounded-sm bg-(--window) image-outline" />
                   Window

@@ -32,7 +32,7 @@ export function CodeSnippet({ source, lines, filename }: { source: string; lines
 
   const actions = (
     <CodeBlockActions>
-      <CodeBlockCopyButton value={source} size="icon" />
+      <CodeBlockCopyButton value={source} size="icon" aria-label={filename && `Copy ${filename}`} />
     </CodeBlockActions>
   );
 
@@ -49,7 +49,7 @@ export function CodeSnippet({ source, lines, filename }: { source: string; lines
       ) : (
         actions
       )}
-      <CodeBlockContent wrap aria-label={filename ?? "Code example"}>
+      <CodeBlockContent wrap>
         {tokens.map((line, index) => (
           <CodeBlockLine
             key={index}
