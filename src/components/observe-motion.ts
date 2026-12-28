@@ -8,7 +8,8 @@ export function observeMotion(element: Element, threshold: number, update: (visi
       visible = !!entry?.isIntersecting && entry.intersectionRatio >= threshold;
       update(visible);
     },
-    { threshold },
+    // Chromium stays silent below the threshold, so 0 reports an element leaving that never reached it.
+    { threshold: [0, threshold] },
   );
 
   const refresh = () => update(visible);

@@ -158,7 +158,7 @@
   }
 }
 
-[data-figdriver]:has(:focus-visible) :is(.felucca *, .figma-zoom),
-[data-figdriver]:has(:focus-visible) .felucca-button::after {
+[data-figdriver]:not([data-playing]):has(:focus-visible) :is(.felucca *, .figma-zoom),
+[data-figdriver]:not([data-playing]):has(:focus-visible) .felucca-button::after {
   transition: none;
 }

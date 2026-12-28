@@ -73,10 +73,18 @@ function navigateSteps(event: KeyboardEvent<HTMLElement>, current: number) {
   buttons[next].click();
 }
 
-function Caption({ items, current }: { items: readonly { detail: string }[]; current: number }) {
+function Caption({
+  items,
+  current,
+  playing = false,
+}: {
+  items: readonly { detail: string }[];
+  current: number;
+  playing?: boolean;
+}) {
   return (
     <figcaption
-      aria-live="polite"
+      aria-live={playing ? "off" : "polite"}
       aria-atomic="true"
       className="mt-2 grid text-sm leading-relaxed text-pretty text-muted-foreground"
     >
@@ -145,7 +153,7 @@ export function FigdriverSteps() {
   const changed = time >= steps[2].seek;
 
   return (
-    <figure ref={ref} className="@container my-7" data-figdriver="overview">
+    <figure ref={ref} className="@container my-7" data-figdriver="overview" data-playing={playing || undefined}>
       <div
         aria-hidden
         className="felucca relative isolate h-[86cqw] overflow-clip rounded-xl image-outline"
@@ -191,7 +199,7 @@ export function FigdriverSteps() {
           onSelect={(index) => seek(steps[index].seek)}
         />
       </div>
-      <Caption items={steps} current={current} />
+      <Caption items={steps} current={current} playing={playing} />
     </figure>
   );
 }

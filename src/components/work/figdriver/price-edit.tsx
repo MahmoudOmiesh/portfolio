@@ -47,6 +47,7 @@ export function PriceEdit() {
       ref={ref}
       className="@container/command my-7 text-sm leading-relaxed text-foreground"
       data-figdriver="price"
+      data-playing={playing || undefined}
     >
       <div className="overflow-clip rounded-xl border bg-card">
         <div className="grid @[29rem]/command:grid-cols-[42%_58%]">
@@ -79,7 +80,10 @@ export function PriceEdit() {
             ))}
           </code>
         </div>
-        <output className="grid items-center bg-muted px-5 py-4 text-pretty *:col-start-1 *:row-start-1">
+        <output
+          aria-live={playing ? "off" : "polite"}
+          className="grid items-center bg-muted px-5 py-4 text-pretty *:col-start-1 *:row-start-1"
+        >
           {command.map(({ flag, detail }, i) => (
             <span key={flag} className={cn((done || i !== index) && "invisible")}>
               {detail}
@@ -99,7 +103,7 @@ export function PriceEdit() {
           max={duration}
           step={100}
           aria-label="Price edit playback"
-          aria-valuetext={`${timestamp(time)} of ${timestamp(duration)}. ${done ? result : current.detail}`}
+          aria-valuetext={`${timestamp(time)} of ${timestamp(duration)}`}
           value={time}
           onPointerDown={pause}
           onChange={(event) => seek(event.currentTarget.valueAsNumber)}

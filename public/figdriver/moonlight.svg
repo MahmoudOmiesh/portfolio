@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
-<rect y="0" width="400" height="41" fill="#131a4a"/>
-<rect y="40" width="400" height="41" fill="#1a2560"/>
-<rect y="80" width="400" height="41" fill="#243378"/>
-<rect y="120" width="400" height="41" fill="#33478f"/>
+<rect y="0" width="400" height="49" fill="#131a4a"/>
+<rect y="40" width="400" height="49" fill="#1a2560"/>
+<rect y="80" width="400" height="49" fill="#243378"/>
+<rect y="120" width="400" height="49" fill="#33478f"/>
 <circle cx="292" cy="54" r="22" fill="#f6f2d5"/>
 <path d="M0 160 V136 L70 118 L150 134 L230 112 L310 130 L400 114 V160 Z" fill="#1c2a63"/>
 <g transform="translate(26 162) scale(0.5)" fill="#0b1033">
@@ -33,9 +33,9 @@
 <path d="M0 -120 Q-22 -176 -46 -172 Q-22 -150 0 -120 Z"/>
 </g>
 <rect y="150" width="400" height="14" fill="#0b1033"/>
-<rect y="160" width="400" height="28" fill="#24387f"/>
-<rect y="187" width="400" height="28" fill="#1b2c6b"/>
-<rect y="213" width="400" height="28" fill="#142256"/>
+<rect y="160" width="400" height="36" fill="#24387f"/>
+<rect y="187" width="400" height="36" fill="#1b2c6b"/>
+<rect y="213" width="400" height="36" fill="#142256"/>
 <rect x="259.0" y="168" width="66" height="8" rx="4" fill="#c9d2f2"/>
 <rect x="274.0" y="190" width="48" height="8" rx="4" fill="#c9d2f2"/>
 <rect x="273.0" y="212" width="30" height="8" rx="4" fill="#c9d2f2"/>
