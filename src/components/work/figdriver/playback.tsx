@@ -63,10 +63,10 @@ export function usePlayback(id: Player, duration: number) {
     });
 
     function update() {
-      const allowed = visible && !document.hidden && !motion.matches;
-      setReady(allowed);
+      const watchable = visible && !document.hidden;
+      setReady(watchable && !motion.matches);
 
-      if (!allowed) stop();
+      if (!watchable) stop();
     }
 
     document.addEventListener("visibilitychange", update);
