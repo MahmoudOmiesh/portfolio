@@ -79,13 +79,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <a
-        href="#main"
-        className="fixed top-2 left-2 z-50 -translate-y-16 rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <main ref={main} id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main ref={main} tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       <SiteFooter />
