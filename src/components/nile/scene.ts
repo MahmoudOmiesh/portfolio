@@ -31,6 +31,7 @@ function mix(a: number, b: number, amount: number) {
   );
 }
 
+export const isMoonUp = (hour: number) => hour < 6 || hour > 18;
 export const isNight = (hour: number) => hour < 5.25 || hour >= 18.8;
 
 const { round, sin, cos, abs, floor } = Math;
@@ -64,7 +65,7 @@ export function drawScene(
   const xAt = (fraction: number) => round(w * fraction);
   const angle = ((hour - 6) * Math.PI) / 12;
   const elevation = sin(angle);
-  const dark = elevation < 0;
+  const dark = isMoonUp(hour);
 
   const intensity = Math.min(1, abs(elevation) * 2.4);
   const palette = dark ? night : day;

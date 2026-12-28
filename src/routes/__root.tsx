@@ -3,7 +3,7 @@ import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouter } from "
 import { useEffect, useRef } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { profile } from "@/content/profile";
 
@@ -108,9 +108,9 @@ function Fallback({ heading, text, action }: { heading: string; text: string; ac
         <EmptyDescription className="text-lg">{text}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button nativeButton={false} render={<Link to="/" />}>
+        <Link to="/" className={buttonVariants()}>
           {action}
-        </Button>
+        </Link>
       </EmptyContent>
     </Empty>
   );

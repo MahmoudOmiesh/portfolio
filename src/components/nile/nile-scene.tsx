@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { profile } from "@/content/profile";
 
 import { clockTime } from "./clock";
-import { drawScene, horizon, isNight, rippleDuration, type Ripple } from "./scene";
+import { drawScene, horizon, isMoonUp, isNight, rippleDuration, type Ripple } from "./scene";
 
 const clockOptions = {
   timeZone: profile.location.timeZone,
@@ -133,7 +133,7 @@ export function NileScene() {
             fill="currentColor"
             className="size-4 [shape-rendering:crispEdges] sm:size-5"
           >
-            {hour !== null && (hour < 6 || hour >= 18) ? (
+            {hour !== null && isMoonUp(hour) ? (
               <path d="M6 0H8V2H6V7H8V9H10V10H14V8H16V11H15V13H13V15H11V16H5V15H3V13H1V11H0V5H1V3H3V1H6Z" />
             ) : (
               <path d="M7 0H9V2H7ZM7 14H9V16H7ZM0 7H2V9H0ZM14 7H16V9H14ZM2 2H4V4H2ZM12 2H14V4H12ZM2 12H4V14H2ZM12 12H14V14H12ZM6 4H10V5H11V6H12V10H11V11H10V12H6V11H5V10H4V6H5V5H6Z" />
