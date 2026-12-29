@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
+import { Route as WritingBackspaceRouteImport } from './routes/writing/backspace'
 import { Route as WritingDrawingTheNileRouteImport } from './routes/writing/drawing-the-nile'
 import { Route as WritingMonorepoForCodingAgentsRouteImport } from './routes/writing/monorepo-for-coding-agents'
 
@@ -30,6 +31,11 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WritingBackspaceRoute = WritingBackspaceRouteImport.update({
+  id: '/writing/backspace',
+  path: '/writing/backspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingDrawingTheNileRoute = WritingDrawingTheNileRouteImport.update({
   id: '/writing/drawing-the-nile',
   path: '/writing/drawing-the-nile',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/backspace': typeof WritingBackspaceRoute
   '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/backspace': typeof WritingBackspaceRoute
   '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
@@ -61,6 +69,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/backspace': typeof WritingBackspaceRoute
   '/writing/drawing-the-nile': typeof WritingDrawingTheNileRoute
   '/writing/monorepo-for-coding-agents': typeof WritingMonorepoForCodingAgentsRoute
 }
@@ -70,6 +79,7 @@ export interface FileRouteTypes {
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/backspace'
     | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   fileRoutesByTo: FileRoutesByTo
@@ -77,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/backspace'
     | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   id:
@@ -84,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/writing/backspace'
     | '/writing/drawing-the-nile'
     | '/writing/monorepo-for-coding-agents'
   fileRoutesById: FileRoutesById
@@ -92,6 +104,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  WritingBackspaceRoute: typeof WritingBackspaceRoute
   WritingDrawingTheNileRoute: typeof WritingDrawingTheNileRoute
   WritingMonorepoForCodingAgentsRoute: typeof WritingMonorepoForCodingAgentsRoute
 }
@@ -119,6 +132,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writing/backspace': {
+      id: '/writing/backspace'
+      path: '/writing/backspace'
+      fullPath: '/writing/backspace'
+      preLoaderRoute: typeof WritingBackspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/drawing-the-nile': {
       id: '/writing/drawing-the-nile'
       path: '/writing/drawing-the-nile'
@@ -140,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  WritingBackspaceRoute: WritingBackspaceRoute,
   WritingDrawingTheNileRoute: WritingDrawingTheNileRoute,
   WritingMonorepoForCodingAgentsRoute: WritingMonorepoForCodingAgentsRoute,
 }

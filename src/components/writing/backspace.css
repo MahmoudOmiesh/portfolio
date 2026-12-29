@@ -1,0 +1,133 @@
+@keyframes backspace-caret {
+  0%,
+  35%,
+  100% {
+    opacity: 1;
+  }
+
+  53%,
+  76% {
+    opacity: 0.12;
+  }
+}
+
+.backspace-demo {
+  container-type: inline-size;
+
+  button {
+    transition-property: scale, background-color, color, opacity;
+  }
+
+  button[aria-disabled="true"] {
+    cursor: default;
+    opacity: 0.5;
+    scale: none;
+    pointer-events: none;
+  }
+
+  button:focus-visible {
+    scale: none;
+    transition: none;
+  }
+
+  .note {
+    font-size: min(12cqw, clamp(1.375rem, 4.5cqw, 1.75rem));
+    line-height: 1.65;
+    padding: 1em 0 2.65em;
+
+    @container (min-width: 31rem) {
+      padding-block: 1.5em 2.15em;
+    }
+  }
+
+  .caret {
+    border-left: 2px solid var(--brand);
+    border-radius: 1px;
+  }
+
+  .bullet {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: -0.85em;
+    width: 0.28em;
+    height: 0.28em;
+    border-radius: 50%;
+    background: currentColor;
+    border: max(1px, 0.065em) solid currentColor;
+
+    &[data-hollow="true"] {
+      background: transparent;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem min(0.75rem, 4cqw);
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+
+    &[data-active="true"] {
+      border-color: color-mix(in srgb, var(--brand) 65%, transparent);
+      background: color-mix(in srgb, var(--brand) 8%, transparent);
+    }
+
+    > :last-child {
+      width: min(5ch, 12cqw);
+      text-align: center;
+    }
+  }
+
+  .unit {
+    width: 5em;
+    padding-block: 0.5rem;
+    text-align: center;
+    border: 1px solid var(--card);
+    background: color-mix(in srgb, var(--brand) 12%, var(--card));
+    color: var(--brand);
+
+    &:first-child {
+      border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    &:nth-child(2) {
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    &[data-gone="true"] {
+      opacity: 0.25;
+      text-decoration: line-through;
+    }
+  }
+
+  &[data-animate="true"] .motion {
+    transition: opacity 150ms var(--ease-out-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .caret {
+      animation: backspace-caret 1.2s ease-in-out 300ms infinite;
+    }
+
+    &[data-animate="true"] {
+      .motion:not([data-jump="true"]) {
+        transition:
+          translate 280ms cubic-bezier(0.77, 0, 0.175, 1),
+          transform 280ms cubic-bezier(0.77, 0, 0.175, 1),
+          opacity 150ms var(--ease-out-strong);
+      }
+
+      .note[data-join="true"] .text-position {
+        transition-duration: 200ms, 200ms, 150ms;
+        transition-delay: 0ms, 80ms, 0ms;
+      }
+
+      .note[data-join="false"] .text-position {
+        transition-duration: 200ms, 200ms, 150ms;
+        transition-delay: 80ms, 0ms, 0ms;
+      }
+    }
+  }
+}

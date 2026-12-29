@@ -10,7 +10,7 @@ import { Tile } from "@/components/work/tile";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { jobs } from "@/content/work";
-import { monorepo, nile } from "@/content/writing";
+import { backspace, monorepo, nile } from "@/content/writing";
 import { pageHead } from "@/seo";
 
 export const Route = createFileRoute("/")({
@@ -113,7 +113,7 @@ function Home() {
             />
           </SectionTitle>
           <div className="grid gap-9">
-            {[nile, monorepo].map((post) => (
+            {[backspace, nile, monorepo].map((post) => (
               <Link
                 key={post.path}
                 to={post.path}

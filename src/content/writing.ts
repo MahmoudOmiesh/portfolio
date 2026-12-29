@@ -1,3 +1,10 @@
+export const backspace = {
+  path: "/writing/backspace",
+  title: "What happens when you press Backspace?",
+  description: "I pressed Backspace three times in the text editor I built. Only the first press deleted any text.",
+  date: "December 29, 2026",
+} as const;
+
 export const nile = {
   path: "/writing/drawing-the-nile",
   title: "Drawing the Nile",

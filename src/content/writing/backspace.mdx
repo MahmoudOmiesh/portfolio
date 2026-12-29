@@ -1,0 +1,57 @@
+import { PackingList, Camera } from "../../components/writing/backspace";
+
+Here's a packing list in [Inscribe](/projects/inscribe), a notes app I built to learn how text editors work. The cursor is just after the camera.
+
+Press the Backspace button three times and watch what happens to the second bullet.
+
+<PackingList />
+
+Only the first press deleted any text. The second moved the bullet to the left and the third got rid of it.
+
+I wrote the editor from scratch, so I had to decide what to do in all three cases. Here's the [order I check them in](https://github.com/MahmoudOmiesh/Inscribe/blob/38f39db032d59b3b233ff7fbd934900c0721d90c/src/text-editor/commands/delete.ts#L15-L35) when nothing is selected.
+
+1. If the cursor is in an empty, indented list item, move the item one level to the left.
+2. At the start of an item, join it to the previous item if one exists.
+3. If there's text to the left of the cursor, delete one character.
+
+The cursor starts after the camera, so the first press takes us straight to the last rule.
+
+## First press. Delete the camera
+
+In [an early version of Inscribe](https://github.com/MahmoudOmiesh/Inscribe/blob/83911f19ff8750b0ad8a3890ba40d05a0c741b96/src/text-editor/steps/delete-char.ts#L53-L61), I subtracted one from the cursor position to find the character to delete. That worked for every letter in “Backpack”. It broke the camera.
+
+JavaScript measures the length of a string in UTF-16 code units. The letter **k** takes up one unit. The camera takes up two. So the cursor after the camera is at position 2. Subtract one and you land right in the middle of it.
+
+<Camera />
+
+The old version leaves half the camera behind. The browser can't display that on its own, so you see a question mark.
+
+I could have made a special case for pairs of units. But try deleting 🇵🇹 that way. The flag is made up of two symbols, one for P and one for T. Each takes up two units, so you'd delete the T and leave the P behind.
+
+What I want to delete is one character as you see it on the screen. Unicode calls that a **grapheme cluster**. I [switched to `Intl.Segmenter`](https://github.com/MahmoudOmiesh/Inscribe/commit/ae856fec953ef25ab6a33dcbbd8cae58a3534fc5), which tells me where each cluster starts. Now the cursor goes from 2 to 0 for the camera and from 4 to 0 for the flag.
+
+## Second press. Move the bullet left
+
+The camera is gone. Why is there still a bullet?
+
+I store each list item as a separate block. The text in the second block used to be “📷”. Now it's an empty string. The editor still draws a bullet because the block is still a list item.
+
+Each block in the list also has an `indentLevel`. It's 0 for **Backpack** and 1 for the item underneath it. The second press changes that 1 to a 0, lining up the two bullets.
+
+This is why I check for an empty, indented item first. The cursor is also at the start of the item. If I checked that first, the bullet would disappear before you got a chance to type anything next to it.
+
+## Third press. Join the items
+
+Now the cursor is at the start of an item with no indent left. The editor adds the second item's text to the end of the first and removes the second block.
+
+Adding an empty string to “Backpack” leaves you with “Backpack”. That makes it hard to see where the cursor goes when two items join.
+
+Let's put the camera back and start with the cursor just **before** it. Press Backspace once to join the items. Which character will the next press delete?
+
+<PackingList beforeCamera />
+
+This time the second item has text in it, so the editor skips the first rule and joins the items straight away.
+
+I wanted the cursor to stay where the two pieces of text met. So I [use the length of the first item](https://github.com/MahmoudOmiesh/Inscribe/blob/38f39db032d59b3b233ff7fbd934900c0721d90c/src/text-editor/steps/merge.ts#L25-L28) **before** the merge. That's position 8, right between the **k** and the camera.
+
+Press Backspace again and you lose the **k**. You get to keep the camera.
