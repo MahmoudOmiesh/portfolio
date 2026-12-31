@@ -11,6 +11,7 @@ export type Frame<Props> = {
 
 type Painter<Props> = {
   frame: (frame: Frame<Props>) => void;
+  moving?: (props: Props) => boolean;
   resize?: () => void;
   onPointer?: (event: PointerEvent) => void;
 };
@@ -36,10 +37,11 @@ export function useCanvas<Props>(
     if (!canvas || !context) return;
     const { motion, disconnect } = observeMotion(canvas, threshold, updateMotion);
     let visible = false;
-    const { frame, resize, onPointer } = start(canvas, context);
+    const { frame, moving, resize, onPointer } = start(canvas, context);
     let pointer: Frame<Props>["pointer"];
     let handle = 0;
     let last = 0;
+    let density: MediaQueryList | undefined;
 
     function draw(now: number) {
       frame(
@@ -52,7 +54,8 @@ export function useCanvas<Props>(
 
     function loop(now: number) {
       draw(now);
-      handle = requestAnimationFrame(loop);
+
+      if (!moving || moving(latestProps())) handle = requestAnimationFrame(loop);
     }
 
     function redrawStill() {
@@ -78,15 +81,31 @@ export function useCanvas<Props>(
       else if (visible) handle = requestAnimationFrame(loop);
     }
 
-    const resizer = new ResizeObserver(() => {
+    function fit() {
       resize?.();
       draw(performance.now());
-    });
+    }
+
+    // Moving to another monitor or zooming can change the pixel ratio without resizing the canvas.
+    function watchDensity() {
+      density?.removeEventListener("change", updateDensity);
+      density = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      density.addEventListener("change", updateDensity);
+    }
+
+    function updateDensity() {
+      watchDensity();
+      fit();
+    }
+
+    const resizer = new ResizeObserver(fit);
 
     redraw.current = () => {
-      if (!visible || motion.matches) draw(performance.now());
+      if (visible && !motion.matches) updateMotion(visible);
+      else draw(performance.now());
     };
 
+    watchDensity();
     resizer.observe(canvas);
     canvas.addEventListener("pointerdown", move);
     canvas.addEventListener("pointermove", move);
@@ -95,6 +114,7 @@ export function useCanvas<Props>(
     return () => {
       disconnect();
       resizer.disconnect();
+      density?.removeEventListener("change", updateDensity);
       cancelAnimationFrame(handle);
       canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointermove", move);

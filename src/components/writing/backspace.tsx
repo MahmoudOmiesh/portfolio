@@ -1,6 +1,7 @@
 import { DeleteIcon, RotateCcwIcon, Undo2Icon } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { observeMotion } from "@/components/observe-motion";
 import { Button } from "@/components/ui/button";
 
 import "./backspace.css";
@@ -29,7 +30,16 @@ function Example({
 }) {
   const [presses, setPresses] = useState(0);
   const [animate, setAnimate] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   const finished = presses === captions.length - 1;
+
+  useEffect(() => {
+    const figure = ref.current;
+
+    if (!figure) return;
+
+    return observeMotion(figure, 0, (visible) => figure.toggleAttribute("data-visible", visible)).disconnect;
+  }, []);
 
   function show(next: number, pointer: boolean) {
     setAnimate(pointer);
@@ -37,7 +47,7 @@ function Example({
   }
 
   return (
-    <figure className="backspace-demo my-7 text-foreground" aria-label={label} data-animate={animate}>
+    <figure ref={ref} className="backspace-demo my-7 text-foreground" aria-label={label} data-animate={animate}>
       <div className="overflow-clip rounded-2xl border bg-card">
         <div aria-hidden>{children(presses)}</div>
         <div className="flex flex-wrap items-center gap-1 border-t p-3 @max-[18rem]:px-2 @min-[24rem]:px-4">

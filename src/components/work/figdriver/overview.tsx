@@ -146,7 +146,7 @@ function CheckedLayers() {
 }
 
 export function FigdriverSteps() {
-  const { ref, time, seek, playing, finished, toggle } = usePlayback("overview", duration);
+  const { ref, time, seek, playing, finished, toggle } = usePlayback("overview", duration, steps[1].start);
   const current = stepAt(steps, time);
   const step = steps[current].name;
   const coral = time >= steps[1].seek;

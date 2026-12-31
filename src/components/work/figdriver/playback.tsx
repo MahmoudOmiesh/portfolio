@@ -20,7 +20,7 @@ export function FigdriverDemo({ children }: { children: ReactNode }) {
   return <Playback value={useState<Player | null>(null)}>{children}</Playback>;
 }
 
-export function usePlayback(id: Player, duration: number) {
+export function usePlayback(id: Player, duration: number, firstChange = 0) {
   const group = use(Playback);
 
   if (!group) throw new Error("Playback requires FigdriverDemo");
@@ -28,8 +28,6 @@ export function usePlayback(id: Player, duration: number) {
   const [active, setActive] = group;
   const playing = active === id;
   const ref = useRef<HTMLElement>(null);
-  const seen = useRef(false);
-  const [ready, setReady] = useState(false);
   const [time, setTime] = useState(0);
   const finished = time === duration;
 
@@ -38,13 +36,14 @@ export function usePlayback(id: Player, duration: number) {
   }
 
   function seek(value: number) {
-    seen.current = true;
     pause();
     setTime(value);
   }
 
   function toggle() {
     if (finished) setTime(0);
+    else if (time === 0) setTime(firstChange);
+
     setActive(playing ? null : id);
   }
 
@@ -55,43 +54,26 @@ export function usePlayback(id: Player, duration: number) {
 
     if (!figure) return;
 
-    let visible = false;
-
-    const { motion, disconnect } = observeMotion(figure, 0.55, (inView) => {
-      visible = inView;
-      update();
+    const { disconnect } = observeMotion(figure, 0.55, (visible) => {
+      if (!visible) stop();
     });
 
-    function update() {
-      const watchable = visible && !document.hidden;
-      setReady(watchable && !motion.matches);
-
-      if (!watchable) stop();
+    function pauseHidden() {
+      if (document.hidden) stop();
     }
 
-    document.addEventListener("visibilitychange", update);
+    document.addEventListener("visibilitychange", pauseHidden);
 
     return () => {
       disconnect();
-      document.removeEventListener("visibilitychange", update);
+      document.removeEventListener("visibilitychange", pauseHidden);
     };
   }, []);
-
-  useEffect(() => {
-    if (!ready || active || seen.current) return;
-
-    const frame = requestAnimationFrame(() => {
-      if (!seen.current) setActive((current) => current ?? id);
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [ready, active, id, setActive]);
 
   const position = useEffectEvent(() => time);
 
   useEffect(() => {
     if (!playing) return;
-    seen.current = true;
     const start = performance.now() - position();
 
     const timer = setInterval(() => {

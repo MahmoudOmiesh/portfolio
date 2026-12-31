@@ -111,6 +111,10 @@
       animation: backspace-caret 1.2s ease-in-out 300ms infinite;
     }
 
+    &:not([data-visible]) .caret {
+      animation-play-state: paused;
+    }
+
     &[data-animate="true"] {
       .motion:not([data-jump="true"]) {
         transition:

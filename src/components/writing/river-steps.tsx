@@ -50,13 +50,20 @@ function paintLayers(_canvas: HTMLCanvasElement, context: CanvasRenderingContext
   let previous: Sequence["seek"] | undefined;
   let stage = -1;
   let progress = -1;
+  let playing = false;
 
   return {
+    moving: (props: Sequence) => props.playing,
     frame({ props, elapsed }: Frame<Sequence>) {
       if (props.seek !== previous) {
         previous = props.seek;
         time = props.seek.time;
       }
+
+      // Play goes straight to the next layer instead of sitting out the rest of the current one.
+      if (props.playing && !playing && (time < beat || time % beat >= reveal))
+        time = (Math.floor(time / beat) + 1) * beat;
+      playing = props.playing;
 
       if (props.playing && time < end) {
         time = Math.min(end, time + elapsed);
@@ -96,7 +103,7 @@ function paintLayers(_canvas: HTMLCanvasElement, context: CanvasRenderingContext
 
 export function SceneLayers() {
   const [stage, show] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [finished, setFinished] = useState(false);
   const [seek, setSeek] = useState({ time: 0 });
 
@@ -161,6 +168,7 @@ function paintRows(_canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
   let previous = 0;
 
   return {
+    moving: () => false,
     frame({ props: count }: Frame<number>) {
       if (count === previous) return;
       previous = count;

@@ -22,6 +22,8 @@ type Settings = {
   step: number;
 };
 
+const isMoving = ({ example, paused }: Settings) => example !== "sample" && !paused;
+
 function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D) {
   const image = context.createImageData(width, height);
   const ripples: Ripple[] = [];
@@ -30,6 +32,7 @@ function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
   let last = -Infinity;
 
   return {
+    moving: isMoving,
     onPointer(event: PointerEvent) {
       if (previous?.example !== "boat" || previous.paused) return;
       const x = Math.floor((event.offsetX * canvas.width) / canvas.clientWidth);
@@ -40,9 +43,9 @@ function paintRiver(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D
       ripples.push({ x, y, start: seconds });
     },
     frame({ props, elapsed, now }: Frame<Settings>) {
-      const { example, time, paused, step } = props;
+      const { example, time, step } = props;
       const { left, top } = views[example];
-      const moving = example !== "sample" && !paused;
+      const moving = isMoving(props);
 
       if (moving && Number.isFinite(elapsed)) seconds += elapsed / 1000;
 
@@ -158,7 +161,7 @@ function StreakGuide() {
 }
 
 export function RiverDemo({ example }: { example: Example }) {
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const [step, setStep] = useState(0);
   const [time, setTime] = useState(example === "boat" ? 18 : hour);
 
@@ -265,6 +268,7 @@ function paintComparison(canvas: HTMLCanvasElement, context: CanvasRenderingCont
   let previous: number | undefined;
 
   return {
+    moving: () => false,
     frame({ props: seconds }: Frame<number>) {
       if (previous === seconds) return;
       previous = seconds;
